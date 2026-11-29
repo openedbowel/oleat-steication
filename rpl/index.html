@@ -1,0 +1,1942 @@
+<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><title>Rangkuman Teori RPL</title><style>:root { --bg:#fbfaf7; --fg:#1d1d1b; --mute:#66635c; --card:#fff; --line:#ddd8cd; --accent:#8a3b12; --soft:#f4ede2; --ok:#1c6b3c; --no:#a32020; }
+@media (prefers-color-scheme: dark) { :root { --bg:#171614; --fg:#e9e6df; --mute:#a39e93; --card:#211f1c; --line:#3a362f; --accent:#f0a574; --soft:#2c2721; --ok:#7fd6a0; --no:#ff9b9b; } }
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--bg); color: var(--fg); font: 16px/1.65 system-ui, "Segoe UI", sans-serif; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+nav { position: sticky; top: 0; z-index: 1; display: flex; gap: .4rem; overflow-x: auto; padding: .6rem 16px; background: var(--bg); border-bottom: 1px solid var(--line); }
+nav a { white-space: nowrap; padding: .2rem .7rem; border: 1px solid var(--line); border-radius: 99px; text-decoration: none; }
+main { max-width: 820px; margin: 0 auto; padding: 0 16px 4rem; }
+a { color: var(--accent); }
+h1, h2, h3 { line-height: 1.25; }
+h2 { margin-top: 3rem; padding-top: 1rem; border-top: 3px solid var(--accent); scroll-margin-top: 3.5rem; }
+h3 { margin-top: 2rem; }
+.scroll { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-size: .94rem; }
+th, td { border: 1px solid var(--line); padding: .4rem .6rem; text-align: left; vertical-align: top; }
+th { background: var(--soft); }
+pre { overflow-x: auto; background: var(--soft); padding: .9rem; border-radius: 8px; line-height: 1.4; }
+code { font-family: ui-monospace, Consolas, monospace; font-size: .9em; }
+blockquote { margin: 1rem 0; padding: .1rem 1rem; border-left: 4px solid var(--accent); background: var(--soft); }
+details { border: 1px solid var(--line); border-radius: 8px; padding: .6rem 1rem; background: var(--card); }
+summary { cursor: pointer; font-weight: 600; }
+.viz { margin: 2rem 0; padding: 1rem; background: var(--card); border: 2px solid var(--accent); border-radius: 12px; }
+.viz-title { margin-top: 0; font-weight: 700; color: var(--accent); }
+.row { display: flex; flex-wrap: wrap; gap: .4rem; margin: .4rem 0; }
+button { font: inherit; font-size: .92rem; padding: .35rem .8rem; border: 1px solid var(--line); border-radius: 8px; background: var(--soft); color: var(--fg); cursor: pointer; }
+button:hover { border-color: var(--accent); }
+button[aria-pressed="true"] { background: var(--accent); color: var(--bg); }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.item { border-top: 1px solid var(--line); padding: .3rem 0 .6rem; }
+.item p { margin: .4rem 0; }
+.ok { color: var(--ok); }
+.no { color: var(--no); }
+.slider { display: block; margin: .6rem 0; }
+.slider input { display: block; width: 100%; accent-color: var(--accent); }
+meter { width: 100%; height: 1.2rem; }
+textarea { width: 100%; font: .92rem ui-monospace, Consolas, monospace; padding: .6rem; background: var(--bg); color: var(--fg); border: 1px solid var(--line); border-radius: 8px; }
+.timeline, .chain { display: flex; flex-wrap: wrap; gap: 4px; margin: .6rem 0; }
+.cell, .chain span { padding: .35rem .6rem; border-radius: 6px; border: 1px solid var(--line); font-size: .85rem; }
+.cell { flex: 1 1 5rem; text-align: center; background: var(--soft); }
+.cell.kA { border-bottom: 5px solid #5b7fb5; } .cell.kR { border-bottom: 5px solid #8d69b0; }
+.cell.kK { border-bottom: 5px solid #b5832f; } .cell.kU { border-bottom: 5px solid #3f8f68; }
+.cell.inc { outline: 2px solid var(--ok); }
+.chain span.now, tr.now td { background: var(--soft); outline: 2px solid var(--accent); font-weight: 700; }
+svg { min-width: 620px; width: 100%; }
+svg text { fill: var(--fg); font-size: 12px; text-anchor: middle; }
+svg .box { fill: var(--soft); stroke: var(--line); }
+svg .life { stroke: var(--line); stroke-dasharray: 3 4; }
+svg .msg { stroke: var(--fg); stroke-width: 1.5; }
+svg .reply { stroke-dasharray: 6 4; }
+svg .head { fill: none; stroke: var(--fg); stroke-width: 1.5; }
+</style></head><body><nav aria-label="Milestone"><a href="#m1-disiplin-rpl-dan-model-proses">M1</a><a href="#m2-elisitasi-dan-perumusan-kebutuhan">M2</a><a href="#m3-use-case-skenario-dan-keterlacakan">M3</a><a href="#m4-pemodelan-berbasis-objek">M4</a><a href="#m5-spesifikasi-kebutuhan-perangkat-lunak-skpl">M5</a><a href="#m6-arsitektur-perangkat-lunak">M6</a><a href="#m7-diagram-sekuens-komponen-dan-deployment">M7</a><a href="#m8-mesin-keadaan-model-data-dan-evaluasi-rancangan">M8</a><a href="#m9-konstruksi-dan-kendali-versi">M9</a><a href="#m10-perancangan-test-case">M10</a></nav><main><h1>Rangkuman Teori IF2150 Rekayasa Perangkat Lunak</h1>
+<p>Rangkuman belajar mandiri dari materi kuliah IF2150, dipetakan per milestone tugas besar.</p>
+<p><strong>Cara memakai berkas ini</strong></p>
+<ul>
+<li>Tiap bagian berisi: gagasan inti, konsep penjelasan, kesalahan yang sering terjadi, visualisasi interaktif, dan soal latihan.</li>
+<li>Jawaban soal latihan disembunyikan di bawah tombol &quot;Jawaban&quot;. Coba jawab dulu sebelum membuka. Mengingat dengan usaha sendiri jauh lebih melekat daripada membaca ulang.</li>
+<li>Pemetaan slide ke milestone adalah kesimpulan dari topik. Nomor minggu dan nomor tugas di slide tidak selalu sama dengan nomor milestone.</li>
+</ul>
+<p><strong>Benang merah seluruh mata kuliah</strong></p>
+<pre><code>Kebutuhan ──► Model ──► Arsitektur ──► Rancangan rinci ──► Kode ──► Uji
+  (SKPL)      (UC, kelas)  (gaya, ADR)    (sekuens, data)    (Git)    (HIUPL)
+     ▲                                                                  │
+     └────────────── keterlacakan dua arah (traceability) ◄────────────┘
+</code></pre>
+<p>Setiap artefak adalah rancangan pada tingkat abstraksi berbeda. Keterlacakan adalah mekanisme yang menjaga agar artefak di hilir tidak menyimpang dari artefak di hulu.</p>
+<hr />
+<h2 id="daftar-isi">Daftar isi</h2>
+<ol>
+<li><a href="#m1-disiplin-rpl-dan-model-proses">M1: Disiplin RPL dan model proses</a></li>
+<li><a href="#m2-elisitasi-dan-perumusan-kebutuhan">M2: Elisitasi dan perumusan kebutuhan</a></li>
+<li><a href="#m3-use-case-skenario-dan-keterlacakan">M3: Use case, skenario, dan keterlacakan</a></li>
+<li><a href="#m4-pemodelan-berbasis-objek">M4: Pemodelan berbasis objek</a></li>
+<li><a href="#m5-spesifikasi-kebutuhan-perangkat-lunak-skpl">M5: Spesifikasi Kebutuhan Perangkat Lunak (SKPL)</a></li>
+<li><a href="#m6-arsitektur-perangkat-lunak">M6: Arsitektur perangkat lunak</a></li>
+<li><a href="#m7-diagram-sekuens-komponen-dan-deployment">M7: Diagram sekuens, komponen, dan deployment</a></li>
+<li><a href="#m8-mesin-keadaan-model-data-dan-evaluasi-rancangan">M8: Mesin keadaan, model data, dan evaluasi rancangan</a></li>
+<li><a href="#m9-konstruksi-dan-kendali-versi">M9: Konstruksi dan kendali versi</a></li>
+<li><a href="#m10-perancangan-test-case">M10: Perancangan test case</a></li>
+<li><a href="#lampiran-glosarium-singkat">Lampiran: glosarium singkat</a></li>
+</ol>
+<hr />
+<h2 id="m1-disiplin-rpl-dan-model-proses">M1: Disiplin RPL dan model proses</h2>
+<p>Slide: 01x01 Disiplin, Bukti, dan Konteks; 01x02 Model Proses dan Cara Kerja Tim.</p>
+<h3>Gagasan inti</h3>
+<p>Menulis program yang benar belum cukup. RPL ada karena perangkat lunak dibangun oleh banyak orang, diubah terus-menerus, dan dipakai oleh pihak yang menanggung akibat kesalahannya. Yang membuat sesuatu menjadi &quot;rekayasa&quot; adalah <strong>keterukuran</strong>: bila suatu keputusan tidak dapat diperiksa, itu bukan rekayasa.</p>
+<h3>Apa itu perangkat lunak</h3>
+<p>Definisi IEEE (1990): program, prosedur, dokumentasi, dan data yang berkaitan dengan operasi sistem komputer. Artinya yang diserahkan bukan hanya berkas kode, tetapi semua artefak yang membuat sistem dapat dijalankan, dipahami, dan diubah.</p>
+<p>Empat sifat perangkat lunak:</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th align="left">Sifat</th>
+<th align="left">Makna praktis</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="left">Direkayasa, bukan diproduksi massal</td>
+<td align="left">Biaya ada di perancangan; menggandakan hampir gratis</td>
+</tr>
+<tr>
+<td align="left">Tidak aus, tetapi melapuk</td>
+<td align="left">Tiap perubahan menaikkan entropi (kekacauan struktur)</td>
+</tr>
+<tr>
+<td align="left">Sebagian besar dibuat khusus</td>
+<td align="left">Walau komponen siap pakai banyak tersedia</td>
+</tr>
+<tr>
+<td align="left">Laju pelapukan naik (2026)</td>
+<td align="left">Dependensi makin banyak, kode dihasilkan lebih cepat daripada kemampuan meninjaunya</td>
+</tr>
+</tbody>
+</table></div>
+<p>Kegagalan proyek jarang bersifat algoritmik. Biasanya penyebabnya komunikasi, asumsi, dan perubahan. Kebutuhan yang salah dipahami membuat seluruh hilir salah, dan baru ketahuan di akhir.</p>
+<h3>Rekayasa dan RPL</h3>
+<p>Rekayasa (definisi klasik ECPD 1941) memiliki empat ciri: basis pengetahuan yang dapat dipelajari, pertimbangan saat informasi belum lengkap, kendala ekonomi (solusi terbaik yang mampu dibiayai, bukan yang terbaik mutlak), dan pertanggungjawaban.</p>
+<p>RPL adalah penerapan pendekatan <strong>sistematis, terdisiplin, dan terukur</strong> pada pengembangan, operasi, dan pemeliharaan perangkat lunak. RPL tersusun berlapis:</p>
+<pre><code>Alat        ← dukungan otomatis
+Metode      ← cara teknis membangun
+Proses      ← lapisan pengikat: kapan metode dipakai, artefak apa dihasilkan
+Fokus mutu  ← dasar seluruh lapisan
+</code></pre>
+<p>Pesan dosen: jangan kuat di lapisan alat tetapi kosong di lapisan proses.</p>
+<h3>Dua gagasan yang sering dikutip</h3>
+<ul>
+<li><strong>Reeves (1992):</strong> pada perangkat lunak, &quot;membangun&quot; adalah kompilasi, yang hampir gratis. Konsekuensinya, <strong>kode sumber adalah rancangan</strong>, dan seluruh kegiatan sebelum kompilasi adalah merancang. Rancangan yang salah tampak identik dari luar; kesalahannya baru terasa lewat mahalnya setiap perubahan berikutnya.</li>
+<li><strong>Naur (1985), utang teori:</strong> yang dibangun programmer bukan teks program, melainkan teori tentang bagaimana sebagian dunia dimodelkan. Teori ini tidak dapat dipulihkan sepenuhnya dari kode. Karena itu dokumentasi dan keterlacakan penting.</li>
+</ul>
+<h3>Konteks 2024 sampai 2026: AI sebagai penguat</h3>
+<ul>
+<li>DORA 2025: sekitar 90% profesional memakai AI. Throughput naik, tetapi instabilitas (kegagalan perubahan, pengerjaan ulang) juga naik. Simpulan: <strong>AI adalah penguat, bukan solusi.</strong> Tim berfondasi baik dipercepat, tim berproses kacau diperkeruh.</li>
+<li>Studi METR 2025: pengembang merasa 20–24% lebih cepat, tetapi hasil terukur justru 19% lebih lambat. Pelajaran: merasa cepat tidak sama dengan terukur cepat.</li>
+<li>Leher botol berpindah ke hal yang tidak dapat didelegasikan: <strong>memutuskan apa yang dibangun, dan membuktikan bahwa ia benar.</strong></li>
+<li>Spec-driven development: spesifikasi menjadi artefak utama, kode menjadi turunan yang dapat diverifikasi. Kegagalan yang dilawan adalah spec–code drift (kode berubah, spesifikasi tidak).</li>
+</ul>
+<p>Implikasinya bagi mata kuliah: SKPL dan DPPL bukan formalitas, keterlacakan adalah pengendali drift, dan kendali versi adalah satu-satunya bukti siapa memutuskan apa dan kapan.</p>
+<h3>Model proses</h3>
+<p><strong>Proses</strong> adalah urutan keputusan yang disepakati beserta artefak yang menjadi buktinya. Uji sederhananya: anggota baru yang masuk hari ini dapat tahu apa yang sedang dikerjakan dan mengapa, dari artefak apa?</p>
+<p>Enam persoalan yang selalu hidup (pengelompokan SWEBOK v4):</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th align="left">Persoalan</th>
+<th align="left">Knowledge area</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="left">Memahami masalah</td>
+<td align="left">Requirements</td>
+</tr>
+<tr>
+<td align="left">Memutuskan bentuk</td>
+<td align="left">Architecture, Design</td>
+</tr>
+<tr>
+<td align="left">Mewujudkan</td>
+<td align="left">Construction</td>
+</tr>
+<tr>
+<td align="left">Membuktikan</td>
+<td align="left">Testing, Quality</td>
+</tr>
+<tr>
+<td align="left">Menyerahkan dan mengoperasikan</td>
+<td align="left">SE Operations</td>
+</tr>
+<tr>
+<td align="left">Mengoordinasikan</td>
+<td align="left">Management, Configuration Management</td>
+</tr>
+</tbody>
+</table></div>
+<p>Model proses tidak berbeda dalam hal <strong>apakah</strong> keenamnya dikerjakan, tetapi <strong>kapan dan seberapa sering</strong>. Empat sumbu pembedanya:</p>
+<ol>
+<li><strong>Kadens:</strong> berapa lama satu putaran penuh.</li>
+<li><strong>Unit komitmen:</strong> apa yang dibekukan (seluruh lingkup, satu sprint, atau tidak ada).</li>
+<li><strong>Cara melunasi ketidakpastian:</strong> analisis di depan, atau umpan balik dari artefak yang berjalan.</li>
+<li><strong>Bukti kemajuan:</strong> dokumen yang disetujui, atau increment yang berjalan.</li>
+</ol>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th align="left">Model</th>
+<th align="left">Ciri</th>
+<th align="left">Kapan masih cocok</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="left">Waterfall</td>
+<td align="left">Fase berurutan, lingkup dibekukan di gerbang spesifikasi</td>
+<td align="left">Kontrak lingkup terkunci, domain teregulasi</td>
+</tr>
+<tr>
+<td align="left">V-model</td>
+<td align="left">Waterfall + aturan pemasangan tiap tingkat spesifikasi dengan tingkat uji</td>
+<td align="left">Bukti verifikasi harus lengkap dan tertelusur</td>
+</tr>
+<tr>
+<td align="left">Inkremental</td>
+<td align="left">Fungsionalitas diserahkan bertahap, lingkup dikomit di awal</td>
+<td align="left">Penyerahan bertahap, kebutuhan cukup jelas</td>
+</tr>
+<tr>
+<td align="left">Prototyping</td>
+<td align="left">Artefak nyata untuk menjajaki kebutuhan kabur; sengaja dibuang</td>
+<td align="left">Hampir tidak pernah dipakai sendirian</td>
+</tr>
+<tr>
+<td align="left">Spiral</td>
+<td align="left">Tiap putaran dipimpin analisis risiko; boleh &quot;hentikan proyek&quot;</td>
+<td align="left">Proyek berisiko tinggi</td>
+</tr>
+<tr>
+<td align="left">Scrum</td>
+<td align="left">Sprint ≤ 1 bulan, increment tiap sprint</td>
+<td align="left">Kebutuhan berubah, produk belum terbukti</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Scrum (Scrum Guide 2020)</strong> memiliki tiga akuntabilitas (Product Owner, Scrum Master, Developers), lima event (Sprint, Sprint Planning, Daily Scrum, Sprint Review, Sprint Retrospective), dan tiga artefak dengan komitmennya (Product Backlog → Product Goal, Sprint Backlog → Sprint Goal, Increment → <strong>Definition of Done</strong>). Istilah lama &quot;roles&quot;, &quot;ceremonies&quot;, dan &quot;Development Team&quot; sudah tidak dipakai; burndown chart bukan artefak Scrum.</p>
+<p>Agile Manifesto: individu dan interaksi, perangkat lunak yang berjalan, kolaborasi pelanggan, tanggap terhadap perubahan. Kalimat yang sering dilewatkan: <strong>sisi kanan tetap bernilai</strong>, hanya sisi kiri dinilai lebih tinggi.</p>
+<p>Dua anti-pola:</p>
+<ul>
+<li><strong>Agile sebagai alasan:</strong> tanpa dokumen, backlog, dan DoD, hanya kecepatan.</li>
+<li><strong>Waterfall yang menyamar:</strong> sprint 1–3 analisis, sprint 4–6 konstruksi, integrasi di akhir. Uji pembedanya: pada akhir sprint mana pun, adakah sesuatu yang berjalan dan dapat diperlihatkan?</li>
+</ul>
+<p>Definition of Done kelas IF2150: ada di repositori, ditinjau minimal satu anggota lain, tertelusur ke kebutuhan bernomor, dan penggunaan AI diungkapkan.</p>
+<h3>Memodelkan proses bisnis</h3>
+<p>Model adalah abstraksi yang disepakati bersama; ia membuang detail agar satu pertanyaan dapat dijawab. <strong>Activity diagram dengan swimlane</strong> menjawab siapa melakukan apa, dalam urutan apa, dan di mana alurnya bercabang. Bedanya dengan flowchart: activity diagram mengenal perilaku paralel, dan swimlane menunjukkan penanggung jawab tiap aksi. Hal yang dicari saat meninjau: aktor yang tidak punya lane, atau percabangan tanpa jalur kegagalan.</p>
+<div class="viz" data-viz="m1"></div>
+<h3>Soal latihan</h3>
+<ol>
+<li>Mengapa Reeves menyimpulkan bahwa kode sumber adalah rancangan?</li>
+<li>Sebuah tim menyebut prosesnya Scrum, tetapi seluruh sprint pertama sampai ketiga hanya berisi penulisan dokumen. Anti-pola apa ini, dan bagaimana mengujinya?</li>
+<li>Kasus: modul kendali alat medis, kebutuhan stabil, bukti verifikasi harus tertelusur. Model proses apa, dan sumbu mana yang menentukan?</li>
+</ol>
+<details><summary>Jawaban</summary>
+<ol>
+<li>Karena &quot;membangun&quot; (kompilasi) hampir gratis dan dapat diulang, sehingga seluruh pekerjaan mahal terjadi sebelum kompilasi, yaitu merancang. Kode adalah bentuk rancangan yang paling rinci.</li>
+<li>Waterfall yang menyamar. Ujinya: apakah di akhir tiap sprint ada increment yang berjalan dan dapat diperlihatkan.</li>
+<li>V-model atau waterfall dengan V-model. Sumbu penentunya adalah bukti kemajuan (dokumen terverifikasi) dan unit komitmen (lingkup stabil), ditambah tuntutan keterlacakan spesifikasi–uji.</li>
+</ol>
+</details>
+<hr />
+<h2 id="m2-elisitasi-dan-perumusan-kebutuhan">M2: Elisitasi dan perumusan kebutuhan</h2>
+<p>Slide: 02x01 Elisitasi Kebutuhan; 02x02 Perumusan Kebutuhan yang Dapat Diverifikasi.</p>
+<h3>Gagasan inti</h3>
+<p>Kebutuhan berasal dari pemangku kepentingan, bukan dari tim pengembang, dan harus dapat diperiksa: ada cara menyatakan terpenuhi atau tidak. Sesi pertama menjawab &quot;dari siapa&quot;, sesi kedua menjawab &quot;dalam bentuk apa&quot;.</p>
+<h3>Pemangku kepentingan</h3>
+<p>Siapa pun yang terpengaruh sistem atau dapat memengaruhi keputusan tentangnya. Tidak selalu pengguna, tidak selalu berwenang, tidak selalu hadir. Melewatkan satu peran berarti melewatkan kebutuhan yang hanya diketahui peran itu.</p>
+<p>Enam golongan: pengguna langsung, pengguna tidak langsung, pemilik proses bisnis, operator dan pemelihara, pemberi aturan (regulasi), dan pihak terdampak yang tidak memakai. Peta <strong>pengaruh × kepentingan</strong> membantu menentukan siapa diwawancarai mendalam dan siapa cukup diberi informasi; pertentangan biasanya muncul antar sel yang berbeda.</p>
+<h3>Empat aktivitas rekayasa kebutuhan</h3>
+<p>Elisitasi, analisis dan spesifikasi, validasi, dan manajemen. Keempatnya <strong>berputar</strong>, bukan sekali jalan; tiap putaran menghasilkan dokumen kebutuhan yang lebih lengkap.</p>
+<p>Kesulitan khas elisitasi: narasumber tidak tahu kebutuhannya, memakai bahasa sendiri, saling bertentangan, ada politik organisasi, dan kebutuhan bergeser selama analisis.</p>
+<h3>Memilih teknik elisitasi menurut jenis pengetahuan</h3>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th align="left">Jenis pengetahuan</th>
+<th align="left">Ciri</th>
+<th align="left">Teknik yang sesuai</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="left">Eksplisit</td>
+<td align="left">Tahu dan bisa disampaikan</td>
+<td align="left">Wawancara, kuesioner</td>
+</tr>
+<tr>
+<td align="left">Tacit</td>
+<td align="left">Tahu tetapi sulit diungkapkan</td>
+<td align="left">Observasi, prototipe</td>
+</tr>
+<tr>
+<td align="left">Terlupakan</td>
+<td align="left">Tahu tetapi tak teringat saat ditanya</td>
+<td align="left">Analisis artefak, log, tiket</td>
+</tr>
+<tr>
+<td align="left">Belum ada</td>
+<td align="left">Belum ada yang tahu</td>
+<td align="left">Prototipe, percobaan</td>
+</tr>
+</tbody>
+</table></div>
+<p>Uji cepat pengetahuan tacit: minta narasumber menuliskan caranya. Bila tulisannya keliru dibanding praktiknya, pengetahuan itu tacit.</p>
+<p>Justifikasi yang diharapkan berbentuk: &quot;Teknik X dipilih karena pengetahuan yang dicari bersifat Y, sedangkan narasumber Z hanya dapat ditemui dalam kondisi W.&quot; Menyebut nama teknik saja belum cukup.</p>
+<p>Wawancara yang baik (sekitar 30 menit): pembuka (sebutkan yang sudah diketahui, minta koreksi), alur kerja (minta diperagakan), kasus sulit (kejadian bermasalah terakhir), dan baca ulang temuan. Kebiasaan yang menaikkan mutu: minta ditunjukkan, tanyakan kejadian nyata, gali tiga lapis (&quot;mengapa penting, apa akibatnya bila gagal&quot;), dan <strong>jangan menggiring</strong> (&quot;Bapak perlu notifikasi, kan?&quot;).</p>
+<p>Kebutuhan yang tidak diucapkan sering bersembunyi dalam kalimat proses: &quot;Tiap Jumat saya ekspor ke Excel lalu paste manual.&quot; Langkahnya: dengar kalimat proses, rumuskan kalimat kapabilitas, konfirmasi ke narasumber. Tanpa konfirmasi, statusnya tetap <strong>asumsi</strong> dan harus ditandai.</p>
+<p>Catatan yang wajib: tiap kebutuhan mencantumkan sumber (nama, peran), teknik, tanggal. Asumsi dan pertentangan dicatat terpisah, bukan disamarkan. Keputusan atas pertentangan ada pada pemilik proses bisnis.</p>
+<p>AI dalam elisitasi terbukti membantu merangkum transkrip, mengusulkan pertanyaan lanjutan, dan menyimulasikan persona latihan. AI terbukti gagal menangani ambiguitas (memilih satu tafsir tanpa bertanya), mengklasifikasikan F/NF secara konsisten, dan membedakan aturan domain nyata dari yang hanya terdengar masuk akal.</p>
+<h3>Tingkat dan jenis kebutuhan</h3>
+<p>Tiga tingkat: kebutuhan pemangku kepentingan (tujuan bisnis), kebutuhan pengguna (bahasa alami, untuk orang non-teknis), dan kebutuhan sistem (rinci, satu perilaku per kalimat, dapat diperiksa). Analis menuliskan ulang, bukan menyalin.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th align="left">Jenis</th>
+<th align="left">Makna</th>
+<th align="left">Contoh</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="left">Fungsional (F)</td>
+<td align="left">Layanan yang disediakan dan respons atas masukan</td>
+<td align="left">Sistem menghitung denda keterlambatan</td>
+</tr>
+<tr>
+<td align="left">Non-fungsional (NF)</td>
+<td align="left">Batasan mutu atas layanan: seberapa baik, kondisi apa</td>
+<td align="left">Laporan tampil ≤ 3 detik (p95)</td>
+</tr>
+<tr>
+<td align="left">Batasan</td>
+<td align="left">Ditetapkan sebelum perancangan</td>
+<td align="left">Platform, anggaran, tenggat</td>
+</tr>
+<tr>
+<td align="left">Aturan domain</td>
+<td align="left">Berlaku tanpa sistem; sistem menegakkan, bukan menetapkan</td>
+<td align="left">Denda Rp1.000 per hari</td>
+</tr>
+</tbody>
+</table></div>
+<p>Kekeliruan umum: &quot;Sistem harus punya fitur laporan&quot; itu fungsional, bukan NF. NF menyangkut <strong>mutu</strong> layanan, bukan ada tidaknya layanan. NF bersifat menyeluruh, menurunkan beberapa F (NF keamanan memunculkan F otentikasi), dan menentukan gaya arsitektur.</p>
+<p>&quot;Harus&quot; menandai kebutuhan yang wajib diverifikasi; &quot;sebaiknya&quot; menandai objektif yang tidak diverifikasi.</p>
+<p>Model mutu <strong>ISO/IEC 25010:2023</strong> memiliki sembilan karakteristik: functional suitability, performance efficiency, compatibility, interaction capability (dulu usability), reliability, security, maintainability, flexibility (dulu portability), dan safety (baru).</p>
+<h3>Mutu kebutuhan dan bahasa alami</h3>
+<p>Kebutuhan yang baik: <strong>perlu, tidak ambigu, atomik, layak, dapat diverifikasi, tertelusur.</strong> Bahasa alami ambigu pada tiga tingkat: leksikal (&quot;buku baru&quot;), sintaktis (&quot;daftar anggota dan buku aktif&quot;), dan rujukan (&quot;disimpan lalu dicetak&quot;; yang mana dicetak?).</p>
+<h3>EARS (Easy Approach to Requirements Syntax)</h3>
+<p>Dikembangkan di Rolls-Royce (RE 2009). Bukan bahasa formal, melainkan cetakan kalimat yang membatasi tempat munculnya pemicu, keadaan, dan respons.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th align="left">Pola</th>
+<th align="left">Cetakan</th>
+<th align="left">Pertanyaan pemilih</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="left">Ubiquitous</td>
+<td align="left">Sistem harus …</td>
+<td align="left">Berlaku terus-menerus?</td>
+</tr>
+<tr>
+<td align="left">Event-driven</td>
+<td align="left">Ketika ⟨pemicu⟩, sistem harus …</td>
+<td align="left">Dipicu satu kejadian?</td>
+</tr>
+<tr>
+<td align="left">State-driven</td>
+<td align="left">Selama ⟨keadaan⟩, sistem harus …</td>
+<td align="left">Berlaku selama suatu keadaan?</td>
+</tr>
+<tr>
+<td align="left">Optional feature</td>
+<td align="left">Jika tersedia ⟨fitur⟩, sistem harus …</td>
+<td align="left">Hanya bila fitur ada?</td>
+</tr>
+<tr>
+<td align="left">Unwanted behaviour</td>
+<td align="left">Bila ⟨kondisi⟩, maka sistem harus …</td>
+<td align="left">Menanggapi kondisi buruk?</td>
+</tr>
+</tbody>
+</table></div>
+<p>Periksa berurutan; jawaban &quot;ya&quot; pertama menentukan pola. Gabungan dua kata kunci disebut complex requirement.</p>
+<p>Contoh perbaikan: &quot;Sistem harus mengirim notifikasi keterlambatan&quot; menjadi &quot;Ketika masa pinjam terlampaui satu hari, sistem harus mengirim satu surel pemberitahuan ke alamat terdaftar anggota.&quot; Pemicu, penerima, dan bentuk keluaran kini tertulis.</p>
+<h3>Dapat diverifikasi dan terukur</h3>
+<p>Empat cara verifikasi: inspeksi, analisis, demonstrasi, pengujian.</p>
+<p>Enam unsur NF terukur: <strong>pemicu, beban, respons, ukuran, ambang, cara ukur.</strong> Contoh: &quot;Ketika Laporan Harian dibuka pada volume 10.000 transaksi, sistem harus menampilkannya dalam ≤ 3 detik (p95).&quot; Bila ambang belum diketahui, tulis &quot;belum ditetapkan, disepakati bersama ⟨nama⟩ sebelum ⟨tanggal⟩&quot;; angka karangan tidak dapat ditelusuri ke siapa pun. Kata tanpa angka ditolak: cepat, mudah, fleksibel, andal, aman.</p>
+<p>Kriteria penerimaan: <strong>Diberikan ⟨keadaan awal⟩, ketika ⟨aksi⟩, maka ⟨hasil teramati⟩.</strong> Satu kebutuhan bisa punya beberapa kriteria: normal, salah, batas.</p>
+<p>User story (&quot;Sebagai ⟨peran⟩, saya ingin ⟨sesuatu⟩, agar ⟨manfaat⟩&quot;) cocok sebagai butir backlog, tetapi tidak memadai untuk NF. Prioritas memakai MoSCoW; semua &quot;Must&quot; berarti tim tidak punya dasar memilih.</p>
+<p>Rantai dari ucapan sampai uji: ucapan narasumber → kebutuhan pengguna → kebutuhan F/NF → kriteria penerimaan → kasus uji.</p>
+<div class="viz" data-viz="m2"></div>
+<h3>Soal latihan</h3>
+<ol>
+<li>Golongkan: (a) &quot;Sistem harus user friendly&quot;; (b) &quot;Denda Rp1.000 per buku per hari&quot;; (c) &quot;Aplikasi ditulis dengan Laravel&quot;.</li>
+<li>Tulis ulang dengan EARS: &quot;Sistem menolak peminjaman anggota yang diblokir.&quot;</li>
+<li>Teknik elisitasi apa untuk mengetahui cara guru tari memperbaiki gerakan murid, dan mengapa?</li>
+</ol>
+<details><summary>Jawaban</summary>
+<ol>
+<li>(a) Bukan kebutuhan yang dapat diverifikasi; kalau dipertahankan, harus diubah menjadi NF terukur (interaction capability). (b) Aturan domain. (c) Batasan teknologi.</li>
+<li>&quot;Selama anggota berstatus diblokir, sistem harus menolak permintaan peminjaman dan menampilkan alasannya.&quot; (State-driven)</li>
+<li>Observasi atau prototipe, karena pengetahuan itu cenderung tacit: guru menguasainya tetapi sulit menjelaskannya dengan kata-kata.</li>
+</ol>
+</details>
+<hr />
+<h2 id="m3-use-case-skenario-dan-keterlacakan">M3: Use case, skenario, dan keterlacakan</h2>
+<p>Slide: 03x01 Diagram Use Case; 03x02 Skenario dan Keterlacakan.</p>
+<h3>Gagasan inti</h3>
+<p>Tabel kebutuhan tidak menunjukkan siapa yang memicu, kebutuhan mana yang merupakan satu pekerjaan, dan batas tanggung jawab sistem. Model use case menjawab ketiganya. Diagram menyatakan use case apa yang ada; skenario menyatakan apa yang terjadi di dalamnya.</p>
+<h3>Kedudukan model analisis dan UML</h3>
+<p>Model analisis berfokus pada <strong>domain masalah</strong>, bukan teknologi. Empat keluarga model analisis: berbasis skenario (bagaimana sistem dipakai), berbasis kelas (entitas apa), berbasis perilaku (bagaimana keadaan berubah), dan berorientasi aliran (bagaimana data mengalir).</p>
+<p>UML (OMG, versi 2.5.1, 2017) adalah <strong>notasi, bukan metode</strong>: ia mendefinisikan bentuk gambar, bukan urutan kerja. Dari 14 jenis diagram, mata kuliah ini memakai lima: aktivitas, use case, kelas, sekuens, dan state machine.</p>
+<h3>Aktor dan use case</h3>
+<ul>
+<li><strong>Aktor:</strong> entitas di luar batas sistem yang berinteraksi dengan sistem. Aktor mewakili <strong>peran</strong>, bukan orang. Satu orang bisa menjadi beberapa aktor, dan dua orang dengan tanggung jawab sama adalah satu aktor. Aktor tidak selalu manusia: sistem lain, perangkat keras, pemicu waktu, atau agen otomatis.</li>
+<li><strong>Aktor primer</strong> memicu use case dan memperoleh nilai; <strong>aktor sekunder</strong> dipanggil sistem untuk menyediakan layanan.</li>
+<li><strong>Use case:</strong> urutan aksi sistem yang bernilai bagi aktor. Use case adalah <strong>tujuan, bukan langkah.</strong> Dinamai dengan kata kerja aktif dari sudut pandang aktor dan tidak menyebut elemen antarmuka (tombol, formulir, halaman).</li>
+</ul>
+<p>Tingkat tujuan yang tepat adalah <strong>tingkat kerja</strong>: selesai dalam satu sesi oleh satu aktor. Dua uji:</p>
+<ul>
+<li><strong>Uji jeda:</strong> setelah use case selesai, dapatkah aktor berhenti dan pergi dengan pekerjaan tuntas?</li>
+<li><strong>Uji nilai:</strong> apa yang diperoleh aktor? Bila jawabannya hanya sebuah layar, use case belum di tingkat kerja.</li>
+</ul>
+<p><strong>Batas sistem</strong> adalah keputusan lingkup, bukan hiasan. Menggeser kotak berarti mengubah lingkup, dan lingkup menentukan estimasi kerja.</p>
+<h3>Relasi</h3>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th align="left">Relasi</th>
+<th align="left">Makna</th>
+<th align="left">Arah panah</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="left">Asosiasi</td>
+<td align="left">Komunikasi aktor–use case (bukan aliran data, bukan urutan)</td>
+<td align="left">Garis lurus, tanpa label</td>
+</tr>
+<tr>
+<td align="left">«include»</td>
+<td align="left">Perilaku <strong>wajib</strong> yang dipakai bersama beberapa use case</td>
+<td align="left">Dari use case dasar ke yang disertakan</td>
+</tr>
+<tr>
+<td align="left">«extend»</td>
+<td align="left">Perilaku <strong>opsional</strong> pada kondisi tertentu; dasarnya tetap lengkap tanpanya</td>
+<td align="left">Dari perluasan ke use case dasar</td>
+</tr>
+<tr>
+<td align="left">Generalisasi aktor</td>
+<td align="left">Aktor khusus mewarisi asosiasi aktor umum</td>
+<td align="left">Segitiga ke aktor umum</td>
+</tr>
+</tbody>
+</table></div>
+<p>Uji pembeda: bila menghapus perluasan membuat use case dasar tidak lengkap, seharusnya «include». Perkakas UML tidak menandai arah yang terbalik; keduanya sah secara sintaks.</p>
+<h3>Dari EARS ke elemen model</h3>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th align="left">Pola kebutuhan</th>
+<th align="left">Elemen model</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="left">Sistem harus …</td>
+<td align="left">Pra-kondisi atau invarian</td>
+</tr>
+<tr>
+<td align="left">Ketika ⟨pemicu⟩ …</td>
+<td align="left">Kandidat use case, atau langkah</td>
+</tr>
+<tr>
+<td align="left">Selama ⟨keadaan⟩ …</td>
+<td align="left">Pra-kondisi skenario</td>
+</tr>
+<tr>
+<td align="left">Jika tersedia ⟨fitur⟩ …</td>
+<td align="left">Relasi «extend»</td>
+</tr>
+<tr>
+<td align="left">Bila ⟨kondisi⟩, maka …</td>
+<td align="left">Jalur eksepsi (atau «extend» bila cukup besar)</td>
+</tr>
+</tbody>
+</table></div>
+<p>Batasan dan aturan domain tidak menghasilkan use case. Satu use case dapat menampung beberapa kebutuhan.</p>
+<h3>Empat kesalahan pemodelan</h3>
+<ol>
+<li><strong>Langkah antarmuka dijadikan use case</strong> (misalnya &quot;Login&quot;). Login lebih tepat sebagai pra-kondisi; bila dipakai bersama dan layak dinamai, «include».</li>
+<li><strong>CRUD dipecah menjadi empat use case.</strong> Tambah, ubah, hapus adalah perbedaan jalur, bukan tujuan; gabungkan menjadi &quot;Mengelola …&quot;.</li>
+<li><strong>«include»/«extend» dipakai untuk memecah langkah.</strong> Bila panah relasi lebih banyak daripada asosiasi aktor, diagram sudah menjadi diagram alir.</li>
+<li><strong>Elemen menggantung:</strong> use case tanpa aktor, aktor tanpa use case, atau kebutuhan tanpa use case.</li>
+</ol>
+<p>Langkah menyusun: identifikasi aktor → identifikasi use case (dari kebutuhan berpola Ketika, diuji jeda dan nilai) → gambar (aktor primer kiri, sekunder kanan, relasi paling akhir) → tulis skenario.</p>
+<h3>Skenario</h3>
+<p>Use case memuat sekumpulan aliran kejadian; <strong>skenario</strong> adalah satu penelusuran konkret di dalamnya. Anatomi skenario: pemicu, pra-kondisi, langkah, <strong>pasca-kondisi</strong>. Skenario tanpa pasca-kondisi tidak dapat diuji.</p>
+<p>Format: naratif bernomor (cepat, cocok untuk eksepsi), dua kolom aktor–sistem (reaksi yang hilang terlihat sebagai sel kosong), atau tiga kolom (bila ada aktor sekunder). Pilih satu format untuk seluruh dokumen.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th align="left">Jalur</th>
+<th align="left">Definisi</th>
+<th align="left">Jumlah</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="left">Normal (basic flow)</td>
+<td align="left">Semua berjalan sesuai harapan</td>
+<td align="left">Tepat satu</td>
+</tr>
+<tr>
+<td align="left">Alternatif</td>
+<td align="left">Cara sah lain; <strong>tujuan tetap tercapai</strong></td>
+<td align="left">Sebanyak yang ada, jangan mengarang</td>
+</tr>
+<tr>
+<td align="left">Eksepsi</td>
+<td align="left"><strong>Tujuan tidak tercapai</strong>, tetapi sistem berperilaku terdefinisi (menolak, memberi alasan, menjaga data)</td>
+<td align="left">Minimal dua: satu kegagalan masukan, satu kegagalan eksternal</td>
+</tr>
+</tbody>
+</table></div>
+<p>Kriterianya hanya satu: apakah tujuan aktor tercapai pada akhir jalur. Tiap kebutuhan berpola &quot;Bila … maka&quot; harus muncul sebagai jalur eksepsi.</p>
+<h3>Irisan (Use-Case 2.0)</h3>
+<p>Satu use case utuh sering terlalu besar untuk satu sprint, sedangkan satu user story terlalu kecil untuk melihat gambaran besar. <strong>Irisan</strong> adalah potongan vertikal (dari antarmuka sampai penyimpanan) berisi satu atau beberapa skenario yang dapat diimplementasi dan diuji utuh. Tiap irisan menjadi butir backlog dengan kriteria penerimaannya sendiri. Backlog menjawab &quot;apa berikutnya&quot;; use case menjawab &quot;apa keseluruhannya&quot;.</p>
+<h3>Kriteria penerimaan per jalur</h3>
+<p>Pada tahap kebutuhan, kriteria penerimaan melekat pada satu kebutuhan; pada tahap use case, kriteria melekat pada <strong>satu jalur</strong>. Bagian &quot;maka&quot; memeriksa tiga hal: keluaran, pesan, dan keadaan penyimpanan. Slot NF berpindah: kondisi/beban → &quot;Diberikan&quot;, pemicu → &quot;ketika&quot;, respons + ukuran + ambang → &quot;maka&quot;. Bentuk ini berpadanan dengan Gherkin (Given/When/Then).</p>
+<p>Bentuk yang benar tidak menjamin dapat diuji: &quot;Diberikan 200 pengguna serentak, ketika menekan SIMPAN, maka sistem menanggapi dengan cepat&quot; tetap gagal karena ukuran dan ambangnya hilang.</p>
+<h3>Keterlacakan</h3>
+<p>Kemampuan menghubungkan artefak ke asal dan turunannya. Maju: kebutuhan → use case → skenario → kriteria penerimaan → kasus uji → kode. Mundur: sebaliknya, sampai pemangku kepentingan. ISO/IEC/IEEE 29148:2018 mensyaratkan <strong>dua arah</strong>.</p>
+<p>Tiga pertanyaan yang menuntut keterlacakan: kebutuhan X berubah, uji mana yang dijalankan ulang? Uji Y gagal, kebutuhan mana terdampak? Use case Z sudah dibuat, kebutuhan mana yang membenarkannya?</p>
+<p>Membaca baris kosong pada matriks:</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th align="left">Temuan</th>
+<th align="left">Arti</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="left">Kebutuhan F tanpa baris</td>
+<td align="left">Tidak termodelkan</td>
+</tr>
+<tr>
+<td align="left">Use case tanpa kebutuhan</td>
+<td align="left">Lingkup bertambah tanpa dasar</td>
+</tr>
+<tr>
+<td align="left">Use case dengan kurang dari tiga baris</td>
+<td align="left">Jalur eksepsi belum ditulis</td>
+</tr>
+<tr>
+<td align="left">&quot;Bila … maka&quot; tanpa baris eksepsi</td>
+<td align="left">Perilaku tak diinginkan tidak dirancang</td>
+</tr>
+</tbody>
+</table></div>
+<p>Baris kosong adalah temuan yang ditindaklanjuti, bukan kolom yang belum sempat diisi.</p>
+<p>AI menghasilkan jalur normal dengan baik, tetapi jalur eksepsi sering masuk akal tanpa diverifikasi terhadap domain. Yang paling sering hilang: kegagalan sistem eksternal, keadaan bersamaan, dan pembatalan di tengah jalan.</p>
+<div class="viz" data-viz="m3"></div>
+<h3>Soal latihan</h3>
+<ol>
+<li>&quot;Login&quot; digambar sebagai use case dengan asosiasi ke semua aktor. Kesalahan nomor berapa, dan perbaikannya?</li>
+<li>Jalur &quot;petugas memilih buku dari daftar, bukan mengetik kodenya&quot; dan jalur &quot;pemindai kartu mati, peminjaman dibatalkan&quot;. Mana alternatif, mana eksepsi?</li>
+<li>Matriks memuat UC-10 tanpa satu pun kebutuhan. Apa artinya dan apa tindak lanjutnya?</li>
+</ol>
+<details><summary>Jawaban</summary>
+<ol>
+<li>Kesalahan 1 (langkah antarmuka jadi use case); gagal uji jeda. Jadikan pra-kondisi use case lain, atau «include» bila memang perilaku bersama yang layak dinamai.</li>
+<li>Yang pertama alternatif (tujuan tercapai lewat cara lain). Yang kedua eksepsi (tujuan tidak tercapai).</li>
+<li>Lingkup bertambah tanpa dasar. Tambahkan kebutuhan yang membenarkannya, atau keluarkan use case itu.</li>
+</ol>
+</details>
+<hr />
+<h2 id="m4-pemodelan-berbasis-objek">M4: Pemodelan berbasis objek</h2>
+<p>Slide: 04x01 Objek, Tanggung Jawab, dan Kolaborasi; 04x02 Stereotipe Peran, Gaya Kendali, dan Lapisan.</p>
+<h3>Gagasan inti</h3>
+<p>Skenario memperlakukan sistem sebagai kotak hitam (&quot;sistem menampilkan&quot;, &quot;sistem memeriksa&quot;). Perancangan membuka kotak itu: siapa di dalam sistem yang mengerjakan tiap langkah? Jawabannya adalah sekumpulan objek yang berkolaborasi. Pendekatannya <strong>responsibility-driven design</strong> (Wirfs-Brock &amp; McKean): objek ditemukan dengan menelusuri cerita, bukan dengan memungut kata benda.</p>
+<h3>Diagram kelas sebagai notasi</h3>
+<p>Kelas merepresentasikan jenis objek, dengan nama, atribut, dan operasi. Tanda <code>-</code> berarti tersembunyi (private), <code>+</code> berarti terbuka (public). Asosiasi berarti objek dua kelas saling bertukar pesan.</p>
+<h3>Tiga pilar OO</h3>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th align="left">Pilar</th>
+<th align="left">Makna</th>
+<th align="left">Sifat yang muncul</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="left">Pengiriman pesan</td>
+<td align="left">Objek meminta objek lain memenuhi tanggung jawab</td>
+<td align="left">Kolaborasi</td>
+</tr>
+<tr>
+<td align="left">Enkapsulasi dan information hiding</td>
+<td align="left">Data pribadi dilindungi objek; cara kerja tidak perlu diketahui pemanggil</td>
+<td align="left">Abstraksi</td>
+</tr>
+<tr>
+<td align="left">Late binding</td>
+<td align="left">Penerima pesan yang menentukan perilaku saat program berjalan</td>
+<td align="left">Kendali sederhana (tanpa percabangan per jenis)</td>
+</tr>
+</tbody>
+</table></div>
+<p>Contoh late binding: batas pinjaman mahasiswa 10 dan dosen 5. Tanpa OO, <code>bolehPinjam()</code> berisi <code>if (jenis == MAHASISWA) … else if (jenis == DOSEN) …</code>. Dengan OO, <code>AnggotaMahasiswa</code> dan <code>AnggotaDosen</code> masing-masing menjawab sendiri.</p>
+<p>Bedakan <strong>enkapsulasi</strong> (melindungi keutuhan data objek) dari <strong>information hiding</strong> (bentuk antarmuka: pemanggil meminta apa, tanpa tahu bagaimana). Membaca <code>Anggota.jumlahPinjamanAktif</code> langsung melanggar; memanggil <code>Anggota.bolehPinjam()</code> benar.</p>
+<h3>Tanggung jawab, kolaborasi, kontrak</h3>
+<ul>
+<li><strong>Mengetahui</strong> (knowing): informasi yang dipegang objek. <strong>Melakukan</strong> (doing): pekerjaan, sering dengan bantuan objek lain.</li>
+<li><strong>Kontrak objek</strong> menyatakan, tanpa menyebut cara: <strong>syarat pakai</strong> (pre-condition; bila dilanggar, objek tidak wajib melayani) dan <strong>pasca-akibat</strong> (post-condition; yang dijamin setelah layanan selesai).</li>
+</ul>
+<p>Contoh kontrak <code>Anggota.pinjam(eksemplar)</code>: syarat pakai = jumlah pinjaman aktif kurang dari batas dan eksemplar tersedia; pasca-akibat = satu peminjaman bertambah dan eksemplar menjadi dipinjam; bila syarat tidak terpenuhi, <strong>tidak ada perubahan sama sekali</strong>.</p>
+<p>Kontrak dapat mengunci nilai: jatuh tempo dihitung sekali saat peminjaman, sehingga perubahan kebijakan bulan depan tidak mengubah pinjaman yang sedang berjalan.</p>
+<h3>Kartu CRC</h3>
+<p>Class–Responsibilities–Collaborators: satu kartu per kandidat kelas, berisi nama, tanggung jawab, dan kolaborator. Kartu sengaja kecil (seukuran kartu pos). Bila tidak muat, kelas itu kemungkinan memikul terlalu banyak. Kolom kolaborator adalah rangka kasar asosiasi di diagram kelas. Prinsipnya: <strong>tanggung jawab dulu, struktur menyusul.</strong></p>
+<h3>Tujuh langkah responsibility-driven design</h3>
+<p>Ceritakan skenario → temukan kandidat objek → bebankan tanggung jawab lewat CRC → temukan kolaborasi → beri stereotipe peran → pilih gaya kendali → perhalus dan gambar diagram kelas.</p>
+<p>Resep lama &quot;kata benda jadi kelas, kata kerja jadi operasi&quot; menghasilkan banyak kelas yang hanya menyimpan data, yaitu <strong>model domain anemik</strong>.</p>
+<h3>Enam stereotipe peran</h3>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th align="left">Stereotipe</th>
+<th align="left">Peran dominan</th>
+<th align="left">Contoh perpustakaan</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="left">Information holder</td>
+<td align="left">Menyimpan dan menyediakan informasi</td>
+<td align="left">Buku, Eksemplar, Anggota</td>
+</tr>
+<tr>
+<td align="left">Structurer</td>
+<td align="left">Menjaga hubungan antarobjek</td>
+<td align="left">Katalog</td>
+</tr>
+<tr>
+<td align="left">Service provider</td>
+<td align="left">Komputasi atas permintaan</td>
+<td align="left">PenghitungDenda</td>
+</tr>
+<tr>
+<td align="left">Coordinator</td>
+<td align="left">Meneruskan tugas, sedikit memutuskan</td>
+<td align="left">LayananSirkulasi (kembali)</td>
+</tr>
+<tr>
+<td align="left">Controller</td>
+<td align="left">Mengambil keputusan, mengarahkan</td>
+<td align="left">LayananSirkulasi (pinjam)</td>
+</tr>
+<tr>
+<td align="left">Interfacer</td>
+<td align="left">Menyalurkan informasi dan permintaan</td>
+<td align="left">LayarSirkulasi, GerbangEmail</td>
+</tr>
+</tbody>
+</table></div>
+<p>Interfacer punya tiga rupa: user (layar), internal (repositori), external (gerbang ke sistem lain). Satu objek boleh memikul lebih dari satu stereotipe. Penyederhanaan tiga arahnya adalah <strong>Boundary–Controller–Entity</strong>.</p>
+<h3>Notasi relasi</h3>
+<p>Prinsip: jangan pasang bentuk yang lebih kuat dari yang dimaksud.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th align="left">Relasi</th>
+<th align="left">Makna</th>
+<th align="left">Contoh</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="left">Multiplicity</td>
+<td align="left">Jumlah objek yang boleh terhubung; menyandikan aturan</td>
+<td align="left">Anggota 1 — 0..10 Peminjaman</td>
+</tr>
+<tr>
+<td align="left">Komposisi (◆)</td>
+<td align="left">Bagian mati bersama keseluruhan</td>
+<td align="left">Peminjaman ◆ Denda</td>
+</tr>
+<tr>
+<td align="left">Agregasi (◇)</td>
+<td align="left">Bagian tetap hidup sendiri</td>
+<td align="left">Katalog ◇ Buku</td>
+</tr>
+<tr>
+<td align="left">Generalisasi (△)</td>
+<td align="left">Peran umum dengan bentuk khusus</td>
+<td align="left">Anggota △ AnggotaMahasiswa</td>
+</tr>
+<tr>
+<td align="left">Dependensi (putus-putus)</td>
+<td align="left">Pemakaian sementara, tidak disimpan</td>
+<td align="left">LayananSirkulasi ⇢ PenghitungDenda</td>
+</tr>
+</tbody>
+</table></div>
+<p>Kesalahan khas: Buku ◆ Eksemplar terlalu kuat (eksemplar tidak mati bersama buku), dan multiplicity <code>*</code> melanggar batas sepuluh di kontrak.</p>
+<h3>Gaya kendali</h3>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th align="left">Gaya</th>
+<th align="left">Ciri</th>
+<th align="left">Penilaian</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="left">Terpusat</td>
+<td align="left">Satu pengendali mengambil hampir semua keputusan</td>
+<td align="left">Mudah diikuti untuk alur sederhana, tetapi cenderung domain anemik</td>
+</tr>
+<tr>
+<td align="left">Didelegasikan</td>
+<td align="left">Keputusan diserahkan ke pemilik informasinya</td>
+<td align="left">Pilihan awal yang baik</td>
+</tr>
+<tr>
+<td align="left">Tersebar</td>
+<td align="left">Kendali terpecah tanpa pusat</td>
+<td align="left">Sulit ditelusuri, hindari</td>
+</tr>
+</tbody>
+</table></div>
+<h3>Empat lapisan</h3>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th align="left">Lapisan</th>
+<th align="left">Tanggung jawab</th>
+<th align="left">Stereotipe</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="left">Presentation</td>
+<td align="left">Menampilkan informasi, menangani permintaan pengguna</td>
+<td align="left">User interfacer</td>
+</tr>
+<tr>
+<td align="left">Application services</td>
+<td align="left">Memutuskan logika domain dan tampilan mana yang dipakai</td>
+<td align="left">Controller, coordinator</td>
+</tr>
+<tr>
+<td align="left">Domain services</td>
+<td align="left">Logika inti sistem</td>
+<td align="left">Information holder, structurer, service provider</td>
+</tr>
+<tr>
+<td align="left">Technical services</td>
+<td align="left">Persistensi dan sistem lain</td>
+<td align="left">Internal dan external interfacer</td>
+</tr>
+</tbody>
+</table></div>
+<p>Manfaatnya: ubah aturan denda cukup di domain, ganti tampilan cukup di presentation, ganti basis data cukup di technical.</p>
+<p>Keterlacakan ke use case: tiap kelas harus punya langkah use case yang membenarkannya. Kelas tanpa langkah pembenar adalah kandidat dihapus.</p>
+<div class="viz" data-viz="m4"></div>
+<h3>Soal latihan</h3>
+<ol>
+<li>Sebuah pengendali membaca jatuh tempo, menghitung hari terlambat, memeriksa jenis anggota dengan if–else, lalu menulis status ke Eksemplar. Sebutkan gaya kendali dan dua cacatnya.</li>
+<li>Mengapa <code>Buku 1 ◆— 1..* Eksemplar</code> dinilai salah?</li>
+<li>Apa stereotipe <code>PenghitungDenda</code>, dan mengapa ia sebaiknya terpisah dari <code>LayananSirkulasi</code>?</li>
+</ol>
+<details><summary>Jawaban</summary>
+<ol>
+<li>Terpusat, menghasilkan domain anemik. Cacat: percabangan jenis anggota menumpuk di pengendali (perbaiki dengan late binding pada subkelas Anggota), dan pengendali menulis status Eksemplar langsung (perbaiki dengan operasi <code>kembalikan()</code> milik Eksemplar).</li>
+<li>Komposisi berarti eksemplar mati bersama buku, padahal eksemplar fisik punya hidup sendiri. Pakai asosiasi biasa atau agregasi.</li>
+<li>Service provider. Terpisah agar dapat diuji tanpa HTTP dan basis data, dan agar kohesi controller tidak turun.</li>
+</ol>
+</details>
+<hr />
+<h2 id="m5-spesifikasi-kebutuhan-perangkat-lunak-skpl">M5: Spesifikasi Kebutuhan Perangkat Lunak (SKPL)</h2>
+<p>Slide: 05x01 Apa yang Harus Ada di Dalam Dokumen SRS (SWEBOK v4).</p>
+<h3>Gagasan inti</h3>
+<p>SRS (di kelas disebut SKPL) adalah <strong>kesepakatan tertulis</strong> antara tim dan pemangku kepentingan tentang apa yang akan dilakukan perangkat lunak. Perannya jangka panjang: menangkap maksud, termasuk untuk pemelihara masa depan yang tidak ikut menulisnya.</p>
+<h3>Apa, bukan bagaimana</h3>
+<p>SRS menyatakan apa yang harus dipenuhi, bukan bagaimana merancangnya. Teknologi, struktur kelas, dan tata letak antarmuka adalah urusan dokumen desain. Uji cepat: kalimat yang menyebut teknologi atau struktur internal mungkin salah tempat.</p>
+<h3>Tidak ada bentuk baku</h3>
+<p>SWEBOK menyatakan &quot;no standard answers&quot;: apakah kebutuhan ditulis, dalam bentuk apa, dan apakah dipelihara bergantung pada konteks. Faktor penentunya: keakraban tim dengan domain, risiko bila kebutuhan salah, perputaran staf, tim yang tersebar, tuntutan kontrak, dan seberapa jauh pengujian berbasis kebutuhan diharapkan. Rekomendasi paling dasarnya adalah <strong>analisis audiens</strong>: siapa pembacanya, apa yang mereka butuhkan, dan bagaimana mengemasnya dengan usaha paling kecil.</p>
+<h3>Kategori yang harus tercakup</h3>
+<ul>
+<li><strong>Fungsional:</strong> perilaku teramati, kebijakan dan proses yang ditegakkan.</li>
+<li><strong>Non-fungsional,</strong> dipecah menjadi batasan teknologi (platform, bahasa, basis data) dan batasan kualitas layanan (waktu tanggap, throughput, akurasi, keandalan, keamanan, dan seterusnya).</li>
+<li><strong>Aturan domain:</strong> berlaku tanpa sistem; bila nilainya berubah, kebutuhannya tetap.</li>
+<li><strong>Kebutuhan produk</strong> dipisahkan dari <strong>kebutuhan proyek</strong> (biaya, jadwal, staf). SRS berfokus pada produk.</li>
+</ul>
+<h3>Empat gaya ekspresi</h3>
+<p>Bahasa alami tak terstruktur, bahasa alami terstruktur (aktor–aksi, template use case, decision table, EARS, user story), berbasis kriteria penerimaan (ATDD/BDD, Given–When–Then), dan berbasis model (UML/SysML). Boleh digabung.</p>
+<h3>Atribut tiap kebutuhan</h3>
+<p>Penelusuran dan konteks: ID, deskripsi, <strong>rasional</strong>, sumber, use case terkait, tipe. Keputusan dan evolusi: prioritas, kebergantungan, konflik, kriteria penerimaan, stabilitas, varian, riwayat perubahan. NF harus terukur; Planguage (Gilb) memberi atribut kuantitatif seperti scale, meter, dan target.</p>
+<h3>Sifat kebutuhan yang baik</h3>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th align="left">Tiap kebutuhan</th>
+<th align="left">Kumpulan kebutuhan</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="left">Tidak ambigu</td>
+<td align="left">Lengkap</td>
+</tr>
+<tr>
+<td align="left">Dapat diverifikasi</td>
+<td align="left">Ringkas (tanpa pengulangan)</td>
+</tr>
+<tr>
+<td align="left">Atomik</td>
+<td align="left">Konsisten internal</td>
+</tr>
+<tr>
+<td align="left">Mengikat</td>
+<td align="left">Konsisten eksternal</td>
+</tr>
+<tr>
+<td align="left">Mewakili kebutuhan nyata</td>
+<td align="left">Layak (feasible)</td>
+</tr>
+<tr>
+<td align="left">Memakai kosakata pemangku kepentingan</td>
+<td align="left"></td>
+</tr>
+</tbody>
+</table></div>
+<h3>Baseline dan keterlacakan</h3>
+<p>Setelah disepakati pada Software Specification Review, SRS menjadi <strong>baseline</strong>: acuan yang dikendalikan, dan setiap perubahan dicatat beserta dampaknya. Tanpa baseline, kebutuhan menjadi sasaran yang bergerak.</p>
+<p>Peta isi khas ISO/IEC/IEEE 29148: pendahuluan, deskripsi umum (konteks, kelas pengguna, batasan, aturan domain, asumsi), kebutuhan rinci (F, model use case, skenario dan kriteria penerimaan, NF), keterlacakan, dan lampiran.</p>
+<p>Kesalahan yang sering terjadi: menyelipkan keputusan rancangan, NF tanpa angka, kebutuhan tanpa sumber, kalimat yang memuat banyak kebutuhan, dan menyalin template tanpa analisis audiens.</p>
+<div class="viz" data-viz="m5"></div>
+<h3>Soal latihan</h3>
+<ol>
+<li>&quot;Sistem menyimpan peminjaman di tabel <code>loan</code> MySQL.&quot; Apa masalahnya sebagai kebutuhan, dan bagaimana menulis ulang?</li>
+<li>Mengapa SWEBOK tidak mewajibkan satu template SRS?</li>
+</ol>
+<details><summary>Jawaban</summary>
+<ol>
+<li>Menyebut cara (teknologi dan struktur tabel). Tulis ulang: &quot;Ketika peminjaman disetujui, sistem harus menyimpan anggota, eksemplar, dan jatuh tempo agar dapat dilihat petugas.&quot;</li>
+<li>Karena bentuk yang tepat bergantung pada konteks proyek dan pembacanya; rekomendasi dasarnya adalah analisis audiens, bukan template.</li>
+</ol>
+</details>
+<hr />
+<h2 id="m6-arsitektur-perangkat-lunak">M6: Arsitektur perangkat lunak</h2>
+<p>Slide: 06x01 Arsitektur: Keputusan yang Mahal untuk Diubah; 06x02 Memilih Gaya, Menimbang Pilihan, dan Mencatat Keputusan.</p>
+<h3>Gagasan inti</h3>
+<p><strong>Arsitektur adalah sekumpulan keputusan rancangan yang mahal untuk diubah</strong> (Booch: biaya mengubahnya adalah ukuran kepentingannya). Fungsi hampir tidak menentukan arsitektur; yang menentukan adalah <strong>tuntutan mutu</strong>. Fitur &quot;meminjam buku&quot; bisa diwujudkan dengan banyak bentuk.</p>
+<h3>Mengapa tidak ada satu arsitektur untuk semua</h3>
+<p>Perangkat keras menyediakan kemampuan, perangkat lunak memutuskan bagaimana kemampuan itu dipakai (rice cooker digital, ECU sepeda motor, rem Tesla yang diperbaiki dengan pembaruan jarak jauh). Kegagalan seperti ransomware BSI 2023, PDNS 2024, CrowdStrike 2024, dan Lion Air JT610 memperlihatkan bahwa sistem berbeda ditakuti karena hal berbeda.</p>
+<p>Kerumitan perangkat lunak punya lima dimensi (Wilander): skala, keragaman, keterhubungan, dinamika, dan penghalusan. Jumlah baris kode hanya mengukur satu dimensi.</p>
+<p>Booch: pemangku kepentingan beragam, tujuan banyak dan bertentangan, sedikit resep yang dapat dipakai ulang, tidak ada satu jawaban benar.</p>
+<h3>Apa yang diputuskan</h3>
+<p>Pembagian sistem atas unsur struktural dan antarmukanya, perilaku dan pola interaksi antarunsur, serta prinsip yang menuntun perancangan.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th align="left">Murah diubah</th>
+<th align="left">Mahal diubah (arsitektur)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="left">Nama variabel, tata letak tombol, isi fungsi, pesan galat</td>
+<td align="left">Satu kesatuan atau banyak layanan; basis data dan pembagian data; pembagian lapisan dan aturan pemanggilan</td>
+</tr>
+</tbody>
+</table></div>
+<p>Kruchten: kehidupan arsitek adalah rangkaian keputusan yang kurang optimal, sebagian diambil dalam gelap. Tanpa keputusan sadar, sistem tumbuh menjadi <strong>bola lumpur raksasa</strong> (big ball of mud): berjalan, tetapi tidak dapat dijelaskan, diuji, atau diubah tanpa akibat merembet.</p>
+<p>Tiga kegunaan arsitektur: mengendalikan kerumitan (dan membagi pekerjaan), sarana komunikasi, dan menjamin mutu. Salah paham umum: arsitektur sama dengan diagram. Diagram hanya sarana menggambarkan keputusan.</p>
+<p>Kedudukan: SKPL menyatakan tuntutan, arsitektur menetapkan bentuk, DPPL merinci bentuk itu.</p>
+<h3>Atribut mutu dan skenarionya</h3>
+<p>Atribut mutu adalah nama bagi tuntutan sistem (sinonim karakteristik mutu ISO 25010). Daftar ISO hanya pengingat; yang dicari adalah <strong>satu atau dua atribut yang benar-benar dominan</strong>. Batasan (biaya, jadwal, hukum, platform, bahasa) bukan atribut mutu, cukup dicatat dan dipatuhi, tetapi tetap mempersempit pilihan.</p>
+<p>Tuntutan kabur (&quot;sistem harus cepat&quot;) dipertajam menjadi <strong>skenario atribut mutu</strong> enam bagian:</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th align="left">Bagian</th>
+<th align="left">Isi</th>
+<th align="left">Padanan di kebutuhan NF</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="left">Sumber stimulus</td>
+<td align="left">Siapa/apa pemicunya</td>
+<td align="left">Pemicu</td>
+</tr>
+<tr>
+<td align="left">Stimulus</td>
+<td align="left">Kejadian yang datang</td>
+<td align="left">Pemicu</td>
+</tr>
+<tr>
+<td align="left">Artefak</td>
+<td align="left">Bagian sistem yang terkena</td>
+<td align="left">(tidak ada slot)</td>
+</tr>
+<tr>
+<td align="left">Lingkungan</td>
+<td align="left">Keadaan saat itu (normal, puncak, gagal, pengembangan)</td>
+<td align="left">Kondisi/beban</td>
+</tr>
+<tr>
+<td align="left">Respons</td>
+<td align="left">Tindakan yang seharusnya</td>
+<td align="left">Respons</td>
+</tr>
+<tr>
+<td align="left">Ukuran respons</td>
+<td align="left">Dapat diperiksa (95% ≤ 3 detik; tidak ada data hilang)</td>
+<td align="left">Ukuran, ambang, cara ukur</td>
+</tr>
+</tbody>
+</table></div>
+<p>Contoh maintainability: &quot;tim pengembang meminta sumber bunyi radio internet (stimulus), pada bagian penyedia bunyi (artefak), pada masa pengembangan versi berikutnya (lingkungan); ditambahkan tanpa mengubah bagian lain (respons); ≤ 3 hari kerja, uji regresi tetap lulus (ukuran).&quot;</p>
+<h3>Taktik, pola, gaya, dan trade-off</h3>
+<p>Urutan bernalar (SEI): atribut mutu → skenario → kepedulian → <strong>taktik</strong> → <strong>pola</strong> → ukuran, dengan trade-off di tiap langkah.</p>
+<ul>
+<li><strong>Taktik:</strong> keputusan rancangan yang menyasar satu kepedulian (atom). Contoh: caching.</li>
+<li><strong>Pola:</strong> himpunan taktik bernama yang terbukti dapat dipakai ulang (molekul).</li>
+<li><strong>Gaya arsitektur:</strong> pola pada skala seluruh sistem, dengan profil trade-off yang diketahui.</li>
+<li><strong>Trade-off:</strong> satu taktik dapat bekerja ke dua arah. Caching menurunkan latensi, tetapi data bisa basi.</li>
+</ul>
+<p><strong>Maintainability</strong> dirancang lewat tiga kepedulian: pengelolaan kebergantungan, keadaan sistem (dapat diatur dan diamati untuk diuji), dan deployment. Taktik kebergantungan: koherensi semantik, abstraksi layanan bersama, enkapsulasi, perantara, pembatasan kebergantungan, penundaan pengikatan. Ukurannya: coupling, kohesi, fan-in/fan-out, jumlah modul ikut berubah.</p>
+<p><strong>Parnas (1972):</strong> mulailah dari daftar keputusan yang sulit atau mungkin berubah, lalu rancang tiap modul untuk menyembunyikan satu keputusan semacam itu. Antarmuka <code>kirim(penerima, pesan)</code> menyembunyikan kanal; <code>kirimSurel(alamat, subjek, isi)</code> membocorkannya.</p>
+<p>Fan-in tinggi menguntungkan hanya bila modulnya stabil. Fan-out tinggi membuat modul rentan. Keduanya tinggi patut dicurigai.</p>
+<p><strong>Keandalan</strong> (robustness SEI = reliability ISO): bedakan kekeliruan (tindakan manusia), cacat (di kode/rancangan), dan kegagalan (perilaku menyimpang saat berjalan). Taktiknya: <strong>deteksi</strong> (ping/echo, heartbeat, timeout, pemeriksaan kewajaran), <strong>pulihkan</strong> (redundansi, coba ulang, rollback, degradasi anggun), <strong>cegah</strong> (transaksi, menarik komponen dari layanan). Ukurannya diambil saat berjalan: MTBF, MTTR, uptime. Perhitungan kasar komponen seri: 0,99 × 0,99 × 0,95 ≈ 0,931; menambah layanan pembayaran cadangan menaikkan bagian itu menjadi 1 − 0,05² = 0,9975, dengan harga dua kontrak dan dua integrasi.</p>
+<p>Taktik untuk satu atribut mengenai atribut lain: redundansi menaikkan keandalan tetapi menurunkan maintainability; penundaan pengikatan menaikkan maintainability tetapi menurunkan efisiensi pengujian; circuit breaker menambah sedikit latensi.</p>
+<h3>Katalog gaya</h3>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th align="left">Gaya</th>
+<th align="left">Meningkatkan</th>
+<th align="left">Menurunkan</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="left">Berlapis</td>
+<td align="left">Pemeliharaan, keamanan</td>
+<td align="left">Kinerja (melewati banyak lapisan)</td>
+</tr>
+<tr>
+<td align="left">Klien–server</td>
+<td align="left">Penskalaan, akses banyak lokasi</td>
+<td align="left">Ketersediaan, keteramalan (bergantung jaringan)</td>
+</tr>
+<tr>
+<td align="left">Repositori</td>
+<td align="left">Konsistensi data, kemandirian komponen</td>
+<td align="left">Ketersediaan (titik kegagalan tunggal), kinerja</td>
+</tr>
+<tr>
+<td align="left">Publish–subscribe</td>
+<td align="left">Keluwesan menambah konsumen</td>
+<td align="left">Latensi, keteramalan urutan, kemudahan pengujian</td>
+</tr>
+<tr>
+<td align="left">MVC</td>
+<td align="left">Tampilan majemuk, view tipis mudah diuji</td>
+<td align="left">Kerumitan tak perlu bila model sederhana</td>
+</tr>
+<tr>
+<td align="left">Microservices</td>
+<td align="left">Skalabilitas, deploy terpisah, ketangkasan tim</td>
+<td align="left">Kinerja (lompatan jaringan), kesederhanaan operasional</td>
+</tr>
+</tbody>
+</table></div>
+<p>Kelemahan khas berlapis: lapisan dilompati, sehingga perubahan di data merambat ke penyajian.</p>
+<p><strong>MVC adalah pola lapisan antarmuka, bukan arsitektur sistem.</strong> Jawaban &quot;arsitektur kami MVC&quot; hanya menerangkan satu bagian. Jawaban arsitektur menerangkan keseluruhan: gaya apa, di atas apa, dan mengapa. Solusi bernama ada di beberapa skala: gaya sistem, pola aplikasi (Fowler), dan pola kelas (GoF). Sistem jarang memakai satu gaya; paduan berlapis di atas repositori sangat umum.</p>
+<p>Metode menemukan pola yang belum dikenal: masalah → skenario → 1–2 atribut dominan → wilayah solusi → pola bernama → urai menjadi taktik dan baca trade-off → catat dalam ADR.</p>
+<h3>ADR (Architecture Decision Record)</h3>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th align="left">Bagian</th>
+<th align="left">Isi</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="left">Judul</td>
+<td align="left">Keputusan dalam satu frasa</td>
+</tr>
+<tr>
+<td align="left">Status</td>
+<td align="left">Diusulkan, diterima, digantikan</td>
+</tr>
+<tr>
+<td align="left">Konteks</td>
+<td align="left">Atribut mutu dominan dengan mengutip skenarionya; kendala tim dan waktu</td>
+</tr>
+<tr>
+<td align="left">Keputusan</td>
+<td align="left">Gaya/pola yang dipilih dan taktik penyusunnya</td>
+</tr>
+<tr>
+<td align="left">Konsekuensi</td>
+<td align="left">Yang diperoleh <strong>dan yang dilepaskan</strong>, sebisa mungkin sebagai ukuran yang naik atau turun</td>
+</tr>
+</tbody>
+</table></div>
+<p>ADR yang konsekuensinya hanya berisi kebaikan belum mencatat trade-off apa pun. Godaan yang harus dilawan: memilih microservices karena modern. Contoh ADR di slide justru memilih <strong>monolit berlapis di atas satu basis data</strong> untuk sistem kecil, dengan konsekuensi negatif yang diterima secara sadar. Prinsipnya: pilih jawaban paling sederhana yang mencukupi.</p>
+<h3>Menggambar untuk menjawab keputusan</h3>
+<p>Satu diagram menjawab satu keputusan. Model <strong>4+1 (Kruchten)</strong>: logis (kelas), proses (aktivitas, sekuens, keadaan), pengembangan (paket, komponen), fisik (deployment), dan skenario (+1, use case). Diagram paket harus <strong>asiklik</strong>. Pada diagram berlapis, semua panah ke bawah; panah ke atas menandakan pelanggaran. Tata letak yang baik: garis mendatar/tegak, sedikit persilangan dan tekukan, superkelas di atas.</p>
+<div class="viz" data-viz="m6"></div>
+<h3>Soal latihan</h3>
+<ol>
+<li>Tulis skenario atribut mutu untuk tuntutan &quot;pencarian katalog harus cepat&quot;.</li>
+<li>Seorang teman berkata &quot;arsitektur sistem kami MVC&quot;. Mengapa jawaban itu kurang, dan bagaimana memperbaikinya?</li>
+<li>Taktik apa yang dapat dipakai untuk tuntutan pencarian itu, dan apa harganya?</li>
+</ol>
+<details><summary>Jawaban</summary>
+<ol>
+<li>Sumber: anggota. Stimulus: mengirim kata kunci. Artefak: layanan pencarian katalog. Lingkungan: operasi normal pada jam sibuk. Respons: daftar hasil ditampilkan. Ukuran: ≤ 2 detik untuk 95% permintaan.</li>
+<li>MVC hanya pola lapisan antarmuka, tidak menjelaskan keseluruhan sistem. Perbaikan: sebut gaya sistem (client-server, monolit, repositori) dan alasan dari atribut mutu.</li>
+<li>Misalnya caching. Latensi turun, tetapi hasil dapat basi sehingga perlu aturan pembaruan.</li>
+</ol>
+</details>
+<hr />
+<h2 id="m7-diagram-sekuens-komponen-dan-deployment">M7: Diagram sekuens, komponen, dan deployment</h2>
+<p>Slide: 07x01 Diagram Sekuens; 07x02 Komponen, Deployment, dan Prinsip Perancangan.</p>
+<h3>Gagasan inti</h3>
+<p>Diagram kelas belum menunjukkan apakah struktur sanggup menjalankan sebuah skenario dari awal sampai akhir. <strong>Diagram sekuens</strong> menjawab: untuk satu skenario, siapa meminta apa kepada siapa, dalam urutan apa. Lalu diagram komponen mengelompokkan lifeline, dan diagram deployment menempatkannya di mesin.</p>
+<h3>Diagram yang berlaku untuk semua sistem</h3>
+<p>Diagram dengan lifeline &quot;Pengguna, Front End, Back End, Database&quot; bisa ditempel pada sistem apa pun tanpa mengubah satu garis. Itu tanda diagram tidak berkata apa-apa, karena yang dipakai adalah nama golongan, bukan pihak tertentu.</p>
+<h3>Dua tingkat</h3>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th align="left"></th>
+<th align="left">Ranah masalah</th>
+<th align="left">Ranah solusi</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="left">Menunjukkan</td>
+<td align="left">Apa yang harus terjadi</td>
+<td align="left">Bagaimana rancangan mengerjakannya</td>
+</tr>
+<tr>
+<td align="left">Lifeline sah</td>
+<td align="left">Aktor; fungsi dari hierarki fungsi SKPL</td>
+<td align="left">Aktor; komponen/objek dari diagram kelas atau arsitektur</td>
+</tr>
+<tr>
+<td align="left">Arti panah</td>
+<td align="left">Satu pihak memerlukan hasil kerja pihak lain</td>
+<td align="left">Permintaan menjalankan satu tanggung jawab; penerima punya operasi itu</td>
+</tr>
+<tr>
+<td align="left">Tidak sah</td>
+<td align="left">Nama alat/teknologi; satu kotak &quot;Sistem&quot;</td>
+<td align="left">Nama golongan; tabel basis data; halaman demi halaman</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Uji ganti-nama</strong> untuk ranah masalah: bila cara pelaksanaannya diganti, apakah nama lifeline harus ikut diganti? &quot;Pemindai Kartu&quot; gagal; &quot;Keanggotaan&quot; lulus. Kedua tingkat sah, asal tidak dicampur dalam satu diagram. Tugas kelas berada di ranah solusi.</p>
+<h3>Dari skenario ke diagram</h3>
+<ol>
+<li>Salin langkah skenario sebagai daftar bernomor di samping gambar.</li>
+<li>Untuk tiap langkah &quot;Sistem …&quot;, tanyakan siapa yang mengerjakannya (lihat kartu CRC).</li>
+<li>Ubah jawaban menjadi panah dari peminta ke pengerja, dinamai seperti operasi.</li>
+<li>Tambahkan balikan di tempat peminta memerlukan hasilnya.</li>
+</ol>
+<p>Aturan yang membuat diagram konsisten:</p>
+<ul>
+<li><strong>Tiap panah penuh dari A ke B mengikuti kebergantungan</strong> A → B di diagram struktur.</li>
+<li><strong>Panah penuh tidak melompati lapisan</strong>, hanya dalam lapisan yang sama atau ke bawah. Urutkan lifeline menurut lapisan: panah ke kanan, balikan ke kiri.</li>
+<li><strong>Uji cerita:</strong> hapus semua label pesan. Diagram yang tepat tetap bercerita.</li>
+</ul>
+<p>Gaya kendali terlihat di diagram: bila hampir semua panah penuh berangkat dari satu lifeline dan yang lain hanya mengirim balikan, itu kendali terpusat.</p>
+<h3>Jalur eksepsi dengan fragmen</h3>
+<p><strong>Tiap syarat pakai yang dapat gagal adalah satu jalur eksepsi.</strong> Sumbernya kontrak objek.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th align="left">Fragmen</th>
+<th align="left">Kegunaan</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="left"><code>alt</code></td>
+<td align="left">Dua cabang atau lebih, tepat satu dijalankan</td>
+</tr>
+<tr>
+<td align="left"><code>opt</code></td>
+<td align="left">Bagian yang hanya dijalankan bila syaratnya benar</td>
+</tr>
+<tr>
+<td align="left"><code>loop</code></td>
+<td align="left">Bagian yang diulang selama syaratnya benar</td>
+</tr>
+<tr>
+<td align="left"><code>ref</code></td>
+<td align="left">Rujukan ke diagram lain agar tetap muat satu halaman</td>
+</tr>
+</tbody>
+</table></div>
+<p>Pada cabang &quot;ditolak&quot;, tidak ada «create» dan tidak ada perubahan status, sesuai bunyi kontrak. Eksepsi eksternal (penyimpanan gagal setelah status telanjur berubah) menuntut jawaban yang <strong>tergambar sebagai pesan</strong>: siapa yang mengembalikannya?</p>
+<h3>Lima pemeriksaan sebelum mengumpulkan</h3>
+<ol>
+<li><strong>Lifeline:</strong> tiap lifeline adalah aktor use case atau kelas di diagram kelas.</li>
+<li><strong>Pesan:</strong> tiap panah penuh punya operasi bernama sama pada kelas penerima.</li>
+<li><strong>Kebergantungan:</strong> tiap panah A → B punya asosiasi/dependensi A → B, tanpa melanggar lapisan.</li>
+<li><strong>Langkah:</strong> tiap langkah skenario terlihat, dalam urutan yang sama.</li>
+<li><strong>Eksepsi:</strong> tiap jalur eksepsi skenario punya cabang pada fragmen.</li>
+</ol>
+<p>Menggambar sekuens hampir selalu memunculkan operasi atau kelas baru. Diagram kelas yang tidak berubah setelah sekuens digambar patut dicurigai belum diperiksa.</p>
+<p>Kesalahan berulang: lifeline nama golongan, lifeline tidak ada di diagram kelas, pesan berupa kalimat berisi dua pekerjaan, getter/setter yang menumpuk keputusan di satu lifeline, balikan tidak digambar, eksepsi tidak digambar, dan dua tingkat dicampur.</p>
+<p>Penelitian (Ferrari dkk. 2024; MermaidSeqBench 2026): diagram buatan AI rapi secara sintaks, tetapi kelengkapan dan penanganan galatnya lemah.</p>
+<h3>Komponen</h3>
+<p>Komponen adalah bagian sistem dengan <strong>tanggung jawab jelas</strong>, dipakai hanya melalui antarmukanya, isinya tersembunyi. Ukurannya bebas. Uji kelayakan: dapat diganti seluruhnya tanpa mengubah pemakainya selama antarmukanya tetap. Dinamai sebagai bagian mekanis menurut pekerjaannya (PenghitungDenda, RepositoriPeminjaman), bukan golongan (Back End), bukan fungsi ranah masalah (Sirkulasi), dan bukan nama tanpa pekerjaan (Helper, Utilitas, Manajer).</p>
+<p><strong>Bola dan soket:</strong> bola = antarmuka yang disediakan (provided), soket = antarmuka yang diperlukan (required). Soket berada di pihak yang bergantung.</p>
+<p>Diagram komponen disusun sebagai <strong>kisi</strong>: baris = lapisan, kolom = fungsi tingkat atas dari hierarki fungsi SKPL. Dua aturan: kebergantungan hanya ke lapisan yang sama atau satu di bawahnya, dan <strong>tanpa lingkaran</strong> (A memakai B dan B memakai A membuat keduanya tidak dapat diubah, diuji, atau diganti terpisah). Fungsi diwujudkan oleh kerja sama komponen dalam satu kolom, lintas lapisan.</p>
+<p>Diagram komponen dapat memeriksa diagram sekuens: bila sekuens mengirim <code>simpan()</code> dari lapisan aplikasi langsung ke repositori, terlihat bahwa lapisan domain dilompati. Perbaikan terkecil dan harganya selalu disebut bersama.</p>
+<h3>Deployment</h3>
+<p>Tiga unsur: lokasi (fisik atau logis), komponen di dalam lokasi, jalur komunikasi berlabel. <strong>Aturannya satu: tiap komponen berada di tepat satu lokasi.</strong> Tiap variasi penempatan adalah keputusan dengan harga (satu mesin murah tetapi titik kegagalan tunggal; server ganda di belakang penyeimbang beban tahan mati satu server, tetapi penyeimbang menjadi titik kegagalan baru). Deployment harus menjawab kebutuhan non-fungsional. Sistem bertuntutan sedang sebaiknya ditempatkan sederhana.</p>
+<h3>Menilai rancangan: tiga kriteria</h3>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th align="left">Kriteria</th>
+<th align="left">Pertanyaan</th>
+<th align="left">Cara uji</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="left">Kohesi</td>
+<td align="left">Seberapa erat isi modul melayani satu tujuan</td>
+<td align="left">Tulis tanggung jawabnya dalam satu kalimat tanpa &quot;dan&quot;</td>
+</tr>
+<tr>
+<td align="left">Keterikatan</td>
+<td align="left">Seberapa jauh modul bergantung pada modul lain</td>
+<td align="left">Anggap antarmukanya berubah; hitung yang ikut berubah (fan-in)</td>
+</tr>
+<tr>
+<td align="left">Penyembunyian informasi</td>
+<td align="left">Pemakai tidak perlu tahu keputusan yang mungkin berubah</td>
+<td align="left">Apa yang disembunyikan komponen ini?</td>
+</tr>
+</tbody>
+</table></div>
+<p>Keterikatan tidak dapat dihilangkan; yang dijaga arahnya: <strong>bergantunglah pada yang lebih stabil.</strong></p>
+<p><strong>Modul dalam vs dangkal</strong> (Ousterhout): modul dalam berantarmuka sempit dengan isi tebal; modul dangkal berantarmuka lebar dengan isi tipis. Komponen yang hampir tidak menyembunyikan apa pun adalah kandidat untuk digabung.</p>
+<p><strong>SOLID</strong> dipakai sebagai daftar gejala: Single responsibility (kalimat butuh &quot;dan&quot;), Open–closed (tiap jenis baru menambah cabang yang sama), Liskov substitution (subkelas menolak operasi induk), Interface segregation (bergantung pada operasi yang tak dipanggil), Dependency inversion (kelas domain menyebut pustaka basis data). Bila prinsip membuat rancangan lebih sukar dipahami, kembali ke tiga kriteria.</p>
+<h3>Rantai keterlacakan sampai lokasi</h3>
+<p>Kebutuhan F → use case → skenario (normal dan eksepsi) → sekuens (tiap langkah dan eksepsi) → kelas (lifeline = kelas, pesan = operasi) → komponen (tiap kelas di tepat satu komponen; panah searah pemakaian layanan) → deployment (tiap komponen di satu lokasi). Kebutuhan NF → ADR dan deployment.</p>
+<div class="viz" data-viz="m7"></div>
+<h3>Soal latihan</h3>
+<ol>
+<li>Lifeline &quot;Tabel peminjaman&quot; di diagram sekuens ranah solusi. Sah atau tidak, dan apa penggantinya?</li>
+<li>Bagaimana menggambar jalur &quot;anggota sudah mencapai batas pinjaman&quot; pada diagram sekuens peminjaman?</li>
+<li>Apa arti soket pada komponen <code>LayananSirkulasi</code> yang menangkap bola <code>PenghitungDenda</code>?</li>
+</ol>
+<details><summary>Jawaban</summary>
+<ol>
+<li>Tidak sah (cara penyimpanan). Gantinya kelas yang bertanggung jawab atas penyimpanan, misalnya <code>RepositoriPeminjaman</code>.</li>
+<li>Fragmen <code>alt [boleh pinjam]</code> berisi pencatatan peminjaman, dan <code>[selain itu]</code> hanya berisi balikan alasan penolakan, tanpa «create».</li>
+<li><code>LayananSirkulasi</code> bergantung pada layanan yang disediakan <code>PenghitungDenda</code>; bila antarmuka <code>PenghitungDenda</code> berubah, pemakainya ikut berubah, tidak sebaliknya.</li>
+</ol>
+</details>
+<hr />
+<h2 id="m8-mesin-keadaan-model-data-dan-evaluasi-rancangan">M8: Mesin keadaan, model data, dan evaluasi rancangan</h2>
+<p>Slide: 09x01 Mesin Keadaan; 09x02 Model Data; 10x01 Evaluasi Rancangan.</p>
+<h3>Mesin keadaan</h3>
+<p><strong>Kapan diperlukan?</strong> Bila reaksi objek terhadap kejadian yang sama berubah menurut riwayat, bila ada urutan yang tidak boleh terjadi, atau bila dua bendera/kolom status saling bergantung. Bila ketiganya tidak, mesin keadaan hanya menambah gambar (contoh: fungsi <code>hitungDenda</code>).</p>
+<p>Diagram sekuens memotong rancangan per skenario (satu skenario, banyak objek); diagram keadaan memotong per objek (satu objek, semua skenario).</p>
+<p>Masalah kumpulan bendera: empat boolean menghasilkan 16 kombinasi padahal hanya 5 tahap bermakna, dan aturan tersebar di tiap penanganan kejadian. Gagasannya: <strong>satu variabel keadaan</strong> yang hanya bernilai tahap bermakna, lalu tuliskan eksplisit apa yang terjadi pada tiap tahap untuk tiap kejadian.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th align="left">Unsur</th>
+<th align="left">Makna</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="left">Keadaan</td>
+<td align="left">Kondisi yang bertahan; objek menunggu dan bereaksi dengan cara tertentu. Dua situasi sama bila reaksi terhadap semua kejadian mendatang sama</td>
+</tr>
+<tr>
+<td align="left">Kejadian</td>
+<td align="left">Sesuatu yang terjadi pada suatu saat. Kejadian waktu: &quot;setelah 30 detik&quot;</td>
+</tr>
+<tr>
+<td align="left">Transisi</td>
+<td align="left"><code>kejadian [syarat jaga] / aksi</code></td>
+</tr>
+<tr>
+<td align="left">Syarat jaga</td>
+<td align="left">Berlaku hanya bila benar; antar syarat untuk kejadian yang sama harus saling lepas dan lengkap</td>
+</tr>
+<tr>
+<td align="left">Aksi</td>
+<td align="left">Dikerjakan seketika saat transisi; ada juga aksi masuk dan aksi keluar keadaan</td>
+</tr>
+</tbody>
+</table></div>
+<p>Pedoman keadaan atau atribut: reaksi berbeda secara kualitatif → keadaan; hanya angkanya berbeda → atribut dengan syarat jaga (misalnya <code>gagalBaca &lt; 2</code>). Bukan semua kata benda adalah keadaan: &quot;pemindaian&quot; berlangsung sesaat, jadi kejadian. Kejadian diproses satu per satu. Keadaan bersarang meringkas panah yang sama dari banyak keadaan.</p>
+<p><strong>Tabel keadaan × kejadian</strong> memperlihatkan panah yang hilang. Tiap sel berisi satu keputusan: <code>→X</code> transisi, <code>–</code> diabaikan dengan sengaja, <code>✗</code> mustahil (catat sebagai anomali), <code>?</code> belum diputuskan. Sel <code>?</code> adalah <strong>pertanyaan kebutuhan</strong>, bawa ke pemilik proses.</p>
+<p>Empat pemeriksaan: tidak ada sel <code>?</code>; tiap keadaan dapat dicapai dan ditinggalkan (kecuali akhir); syarat jaga saling lepas; tiap keadaan yang menunggu sesuatu dari luar punya jalan keluar (biasanya kejadian waktu).</p>
+<p>Penelusuran: &quot;Ketika&quot; → kejadian pada transisi; &quot;Selama&quot; → keadaan; &quot;Bila … maka&quot; → transisi ke keadaan penanganan dengan syarat jaga; &quot;Sistem harus&quot; → invarian di semua keadaan; kriteria penerimaan → satu sel tabel. Penelusuran mundur menemukan transisi tanpa kebutuhan (perlu dikonfirmasi).</p>
+<p>Tiga diagram harus sepakat: keadaan ↔ enumerasi dan atribut <code>saatIni</code>; kejadian ↔ operasi <code>terima(kejadian)</code>; syarat jaga ↔ atribut yang diperiksa; aksi ↔ operasi pendengar.</p>
+<p>Ke kode: tabel transisi sebagai data, satu objek menerima semua kejadian, syarat jaga dihitung di fungsi yang hanya membaca, reaksi ada di pendengar. Yang dihindari: aksi bercampur di rantai if. Pola State (satu kelas per keadaan) layak bila perilaku tiap keadaan banyak.</p>
+<p>Dua jenis mesin: <strong>kendali</strong> (satu instans, sumber kejadian perangkat keras dan waktu, keadaan di memori, tanpa keadaan akhir; contoh gerbang imigrasi) dan <strong>daur hidup</strong> (banyak instans, sumber kejadian permintaan dan kalender, keadaan disimpan sebagai data, punya keadaan akhir; contoh Peminjaman: Berjalan, Terlambat, Selesai, Hilang).</p>
+<p>Sepuluh kesalahan: kejadian dijadikan keadaan, aksi dijadikan kejadian, keadaan tanpa jalan keluar, keadaan tak terjangkau, syarat jaga tumpang tindih, kejadian sama dengan arti berlawanan, bendera menggantikan keadaan, aksi tanpa pelaksana, objek tanpa riwayat diberi mesin keadaan, dan sel <code>–</code> diisi tanpa dipikirkan.</p>
+<h3>Model data</h3>
+<p>Data persisten bertahan melewati penyalaan ulang; memori program tidak memenuhi syarat. Basis data relasional (Codd, 1970): tabel, baris (satu fakta), kolom (satu ciri), kunci.</p>
+<p><strong>Satu tabel besar</strong> menimbulkan tiga anomali:</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th align="left">Anomali</th>
+<th align="left">Contoh</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="left">Ubah</td>
+<td align="left">Surel Budi muncul di tiga baris; yang diperbaiki hanya satu</td>
+</tr>
+<tr>
+<td align="left">Sisip</td>
+<td align="left">Buku baru tidak dapat dicatat tanpa ada peminjaman</td>
+</tr>
+<tr>
+<td align="left">Hapus</td>
+<td align="left">Menghapus peminjaman yang selesai menghilangkan pengetahuan tentang bukunya</td>
+</tr>
+</tbody>
+</table></div>
+<p>Sumbernya satu baris memuat beberapa jenis fakta. Perbaikannya <strong>satu fakta di satu tempat</strong> (normalisasi), dengan harga perlu penggabungan (join) saat membaca. Alat bantunya: siapa menentukan siapa (bila A diketahui, apakah B pasti?).</p>
+<p>Kelas mana yang disimpan: <strong>entity</strong> menjadi tabel; boundary dan controller tidak dipetakan. Tiap kelas entity punya tabel atau alasan tertulis.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th align="left">Model kelas</th>
+<th align="left">Model data</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="left">Kelas entity</td>
+<td align="left">Satu tabel</td>
+</tr>
+<tr>
+<td align="left">Atribut</td>
+<td align="left">Satu kolom (tipe, wajib isi)</td>
+</tr>
+<tr>
+<td align="left">Identitas objek</td>
+<td align="left">Kunci primer</td>
+</tr>
+<tr>
+<td align="left">Asosiasi 1 ke banyak</td>
+<td align="left">Kunci asing di sisi &quot;banyak&quot;</td>
+</tr>
+<tr>
+<td align="left">Multiplicity 0..1</td>
+<td align="left">Kolom boleh NULL</td>
+</tr>
+<tr>
+<td align="left">Banyak ke banyak</td>
+<td align="left">Tabel penghubung dengan dua kunci asing</td>
+</tr>
+<tr>
+<td align="left">Atribut asosiasi</td>
+<td align="left">Kolom pada tabel penghubung</td>
+</tr>
+<tr>
+<td align="left">Generalisasi</td>
+<td align="left">Satu tabel dengan kolom jenis (salah satu pilihan)</td>
+</tr>
+<tr>
+<td align="left">Operasi</td>
+<td align="left">Tidak dipetakan</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Aturan sebagai data:</strong> kebijakan kuota dan tarif disimpan di tabel, sehingga perubahan cukup mengubah satu baris, tidak menyebar ulang program.</p>
+<p><strong>Batasan (constraint):</strong> PRIMARY KEY, FOREIGN KEY, NOT NULL, UNIQUE, CHECK. Ditulis sekali dan ditegakkan untuk semua program. Keadaan daur hidup menjadi kolom status dengan CHECK; larangan transisi tertentu tetap tugas kode.</p>
+<p><strong>Transaksi:</strong> beberapa langkah yang harus berhasil semua atau dibatalkan semua. Contoh: periksa kuota, ubah status eksemplar, tambah baris peminjaman; bila server mati setelah langkah kedua tanpa transaksi, eksemplar terpinjam tanpa peminjam.</p>
+<p><strong>Simpan atau hitung?</strong> Menyimpan nilai turunan menciptakan dua sumber kebenaran. Contoh keputusan: jumlah pinjaman aktif dihitung, tidak disimpan, karena penghitung dapat berselisih dan menghitung tetap cepat; ditinjau ulang bila volume membesar.</p>
+<p><strong>Data pribadi:</strong> UU No. 27/2022 (PDP). Simpan hanya yang dibutuhkan SKPL; tetapkan perlakuan saat pengguna keluar. Riwayat aktivitas juga dapat mengungkap informasi pribadi.</p>
+<p>Repositori menerjemahkan antara objek dan baris. ORM menjembatani, tetapi <strong>tidak menggantikan model data</strong>.</p>
+<h3>Evaluasi rancangan</h3>
+<p>Mengevaluasi adalah menilai apakah rancangan memenuhi kebutuhan dan kriteria mutu <strong>dengan bukti yang dapat ditunjuk pada artefak</strong>.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th align="left"></th>
+<th align="left">Verifikasi</th>
+<th align="left">Validasi</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="left">Pertanyaan (Boehm 1984)</td>
+<td align="left">Apakah kita membangun produk <strong>dengan benar</strong>?</td>
+<td align="left">Apakah kita membangun produk <strong>yang benar</strong>?</td>
+</tr>
+<tr>
+<td align="left">Acuan</td>
+<td align="left">Spesifikasi tertulis</td>
+<td align="left">Kebutuhan nyata dan konteks pemakaian</td>
+</tr>
+<tr>
+<td align="left">Cara</td>
+<td align="left">Membandingkan artefak dengan dokumen</td>
+<td align="left">Bertanya, memeragakan, menguji prototipe</td>
+</tr>
+<tr>
+<td align="left">Pelaku</td>
+<td align="left">Tim atau peninjau sejawat</td>
+<td align="left">Pemangku kepentingan</td>
+</tr>
+</tbody>
+</table></div>
+<p>Keduanya dipisah karena kebutuhan tertulis tidak pernah identik dengan kebutuhan nyata.</p>
+<p>Lima sumber kriteria: kebutuhan fungsional, non-fungsional, ISO/IEC 25010, kriteria rancangan (kohesi, keterikatan, lapisan, tanpa lingkaran), dan konsistensi lintas artefak.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th align="left">Jenis tinjauan</th>
+<th align="left">Tujuan</th>
+<th align="left">Dipimpin</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="left">Walkthrough</td>
+<td align="left">Pemahaman bersama dan umpan balik</td>
+<td align="left">Penulis</td>
+</tr>
+<tr>
+<td align="left">Inspeksi (Fagan 1976)</td>
+<td align="left">Menemukan cacat secara sistematis; peran terpisah, daftar periksa, kriteria masuk dan keluar</td>
+<td align="left">Moderator</td>
+</tr>
+<tr>
+<td align="left">Tinjauan teknis</td>
+<td align="left">Menilai kelayakan dan memutuskan</td>
+<td align="left">Pemimpin tinjauan</td>
+</tr>
+</tbody>
+</table></div>
+<p>Peran inspeksi: moderator, pembaca, pencatat, inspektur; penulis hadir tetapi tidak memegang peran itu. Tinjauan aktif (Parnas dan Weiss 1985) memakai pertanyaan khusus agar peninjau tidak membaca sepintas. Etika: kritik ditujukan kepada artefak, bukan pembuat.</p>
+<p><strong>Tujuh unsur temuan:</strong> nomor, lokasi, kriteria, bukti, akibat, usul beserta harganya, keparahan (tinggi: tidak memenuhi kebutuhan atau artefak bertentangan; sedang: kriteria mutu dilanggar; rendah: notasi atau penamaan). Utang teknis adalah perbaikan yang sengaja ditunda dan dibayar kemudian dengan biaya lebih besar.</p>
+<p><strong>Ukuran:</strong> pemeriksaan aturan (ya/tidak: lapisan, lingkaran) dan ukuran besaran (angka yang ditafsirkan: fan-in, fan-out, kompleksitas siklomatik). <strong>V(G) = E − N + 2P</strong>; untuk satu fungsi terstruktur, V(G) = jumlah titik keputusan + 1 = jumlah jalur bebas linear = batas bawah kasus uji. McCabe menyarankan 10 sebagai batas wajar, tetapi itu heuristik. Angka menunjuk tempat untuk bertanya, bukan putusan; bila dijadikan target, angkanya dapat membaik tanpa rancangannya membaik.</p>
+<p>Pelajaran kasus: tiga temuan datang dari pemeriksaan aturan, dua dari perbandingan dengan SKPL, nol dari ukuran besaran. Ukuran yang tampak aman dapat berdampingan dengan temuan berat.</p>
+<div class="viz" data-viz="m8"></div>
+<h3>Soal latihan</h3>
+<ol>
+<li>Perlukah mesin keadaan untuk fungsi <code>hitungDenda</code>? Mengapa?</li>
+<li>Ke mana kunci asing ditempatkan antara <code>anggota</code> dan <code>peminjaman</code>?</li>
+<li>&quot;Menanyakan kepada pustakawan apakah tarif denda terasa adil.&quot; Verifikasi atau validasi?</li>
+</ol>
+<details><summary>Jawaban</summary>
+<ol>
+<li>Tidak. Fungsinya murni: hasil hanya bergantung pada argumen, tidak pada riwayat kejadian.</li>
+<li>Di sisi &quot;banyak&quot;, yaitu <code>peminjaman.id_anggota</code> merujuk <code>anggota</code>.</li>
+<li>Validasi: acuannya kebutuhan nyata pemangku kepentingan, bukan dokumen.</li>
+</ol>
+</details>
+<hr />
+<h2 id="m9-konstruksi-dan-kendali-versi">M9: Konstruksi dan kendali versi</h2>
+<p>Slide: 11x01 Konstruksi Perangkat Lunak; 11x02 Kendali Versi dan Riwayat Perubahan.</p>
+<h3>Konstruksi</h3>
+<p>Rantai SKPL → model → arsitektur → DPPL → kode: semuanya rancangan, hanya berbeda tingkat abstraksi. Kode adalah tingkat yang cukup tepat untuk dikompilasi. <strong>Build</strong> (kompilasi, linking, konfigurasi) dikerjakan alat, murah, dan dapat diulang; yang mahal adalah menulis kode yang benar dan memeriksanya. Mariner I (1962) hancur karena rumus salah diterjemahkan pemrogram: keputusan saat menulis kode adalah keputusan rancangan dan cacat dapat berasal dari tingkat mana pun.</p>
+<p>Konstruksi (SWEBOK v4 Bab 4) adalah pembuatan rinci perangkat lunak yang berjalan melalui coding, verifikasi, pengujian unit, pengujian integrasi, dan debugging. Keluarannya dua: program yang berjalan dan riwayat perubahannya.</p>
+<p><strong>Testing</strong> bertujuan menunjukkan adanya cacat (kasus uji yang berhasil adalah yang menemukan cacat). <strong>Debugging</strong> dimulai setelah ada kegagalan dan bertujuan menemukan serta memperbaiki penyebabnya.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th align="left">Fondasi konstruksi</th>
+<th align="left">Pertanyaan pemeriksa</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="left">Meminimalkan kerumitan</td>
+<td align="left">Dapatkah anggota lain memahami modul ini tanpa bertanya?</td>
+</tr>
+<tr>
+<td align="left">Mengantisipasi perubahan</td>
+<td align="left">Bagian mana yang paling mungkin berubah?</td>
+</tr>
+<tr>
+<td align="left">Konstruksi untuk verifikasi</td>
+<td align="left">Bagaimana cacat pada unit ini akan ditemukan?</td>
+</tr>
+<tr>
+<td align="left">Penggunaan ulang aset</td>
+<td align="left">Apa yang sudah tersedia?</td>
+</tr>
+<tr>
+<td align="left">Penerapan standar</td>
+<td align="left">Aturan mana yang berlaku di tim ini?</td>
+</tr>
+</tbody>
+</table></div>
+<p>Jumlah modul yang tepat ada di wilayah biaya minimum: terlalu sedikit membuat modul mahal, terlalu banyak membuat integrasi mahal.</p>
+<p><strong>Pemetaan DPPL ke kode:</strong> diagram komponen dan lapisan → satu direktori per lapisan, arah import sama dengan arah kebergantungan; tanggung jawab → fungsi publik; model data → definisi data; NF → konfigurasi dan data kebijakan; diagram sekuens → urutan pemanggilan, fragmen alt/opt menjadi cabang, jalur eksepsi menjadi penanganan eksepsi; mesin keadaan → satu objek penerima kejadian dan pendengar. Diperiksa dari dua arah: berkas tanpa asal di DPPL adalah keputusan yang belum tercatat; artefak DPPL tanpa wujud di kode adalah pekerjaan yang belum dikerjakan.</p>
+<p>Contoh perbaikan <code>hitung_denda</code>: tarif dipindah ke data kebijakan (antisipasi perubahan, KNF), pengecualian dosen menjadi nilai tarif 0 alih-alih <code>if</code>, tanggal akhir ditentukan pemanggil sehingga fungsi tidak membaca jam sistem (konstruksi untuk verifikasi), V(G) turun dari 5 ke 3.</p>
+<p><strong>Standar koding</strong> menetapkan penamaan, tata letak, struktur (lapisan, arah import), penanganan eksepsi, komentar (alasan dan rujukan KF/KNF, bukan mengulang kode), dan bahasa nama domain. Ditegakkan alat: EditorConfig, formatter, linter, type checker, pemeriksa arsitektur, pre-commit hook. Tata letak ditentukan formatter dan tidak dibahas dalam code review. Yang tetap pekerjaan manusia: perbandingan dengan SKPL.</p>
+<p><strong>Konstruksi dengan AI.</strong> DORA 2025: AI memperbesar kekuatan tim yang baik dan masalah tim yang bermasalah; tiga kapabilitas yang terkait adalah sikap AI yang jelas, version control yang matang, dan perubahan kecil. Kode buatan AI makin lolos sintaks (50% → 95%), tetapi kelulusan keamanan tetap 45–55%; duplikasi naik dan refactoring turun. Aturan IF2150: spesifikasi lebih dulu, tinjau seperti kode orang lain, ungkapkan di AI-USAGE. Kategori audit: menyimpang dari rancangan, duplikasi, aturan bisnis hilang, masukan tidak divalidasi, eksepsi diabaikan. Pertanyaan pemeriksa: <strong>&quot;Jelaskan mengapa baris ini ada.&quot;</strong></p>
+<p>DoD modul: berjalan sesuai DPPL, lulus alat tanpa pengecualian manual, tercatat dengan pesan commit yang merujuk issue, ditinjau minimal satu anggota lewat merge request, pemakaian AI tercatat.</p>
+<h3>Kendali versi</h3>
+<p>Riwayat repositori adalah bukti yang hanya dapat dijawab olehnya: apakah tiap anggota berkontribusi sepanjang waktu (bukan menumpuk menjelang tenggat), kebutuhan mana yang direalisasikan kode ini, dan apakah perubahan ini pernah ditinjau. Repositori memuat kode, dokumentasi, konfigurasi, CONTRIBUTING, dan AI-USAGE, tetapi <strong>tidak</strong> memuat berkas hasil build (<code>.gitignore</code>).</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th align="left">Strategi</th>
+<th align="left">Ciri</th>
+<th align="left">Cocok bila</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="left">Feature branch</td>
+<td align="left">Satu branch per fitur, kembali lewat merge request</td>
+<td align="left">Umum</td>
+</tr>
+<tr>
+<td align="left">Trunk-based (branch pendek)</td>
+<td align="left">≤ 3 branch aktif, merge ke main tiap hari, main selalu dapat dijalankan</td>
+<td align="left">Rilis sering, satu versi hidup, test suite matang</td>
+</tr>
+<tr>
+<td align="left">GitFlow (Driessen 2010)</td>
+<td align="left">main, develop, feature, release</td>
+<td align="left">Perangkat lunak berversi eksplisit, beberapa versi dipakai bersamaan</td>
+</tr>
+</tbody>
+</table></div>
+<p>Driessen sendiri (2020) menyarankan alur lebih sederhana untuk aplikasi web yang dikirim berkelanjutan: GitFlow tidak salah, tetapi bersyarat. Prasyarat trunk-based yang sering dilupakan: test suite otomatis dan feature flag.</p>
+<p><strong>Merge conflict</strong> terjadi bila dua branch mengubah baris yang sama dari leluhur bersama. Sumbernya: waktu (branch terlalu lama), kepemilikan (dua orang mengubah tanggung jawab yang sama), tata letak (formatter berbeda), dan berkas hasil build. Baris yang terlibat conflict berpeluang 2,38× lebih besar untuk kemudian diperbaiki karena bug. Ada pula <strong>conflict yang tidak dikenali Git</strong>: mengubah urutan parameter sementara orang lain menambah pemanggilan dengan urutan lama; Git dan type checker diam, hasilnya salah.</p>
+<p><strong>Commit yang baik (Conventional Commits):</strong> <code>&lt;jenis&gt;(cakupan): deskripsi</code>, body berisi alasan, footer <code>Refs: #issue</code>. Satu commit = satu perubahan yang dapat dijelaskan dalam satu kalimat; bila subjek butuh &quot;dan&quot;, pecah. Rantai keterlacakan: KF → issue → branch → commit → merge request → tag. <code>git blame</code> menelusuri dari baris ke alasannya.</p>
+<p><strong>Baseline</strong> adalah produk kerja yang sudah ditinjau dan disetujui; ditandai dengan tag. Semantic versioning: MAYOR (kompatibilitas rusak), MINOR (fitur bertambah), PATCH (perbaikan); MAYOR 0 berarti pengembangan awal.</p>
+<p><strong>Code review</strong>, empat pertanyaan berurutan: apakah merealisasikan issue yang disebut dan hanya itu? Apakah konsisten dengan DPPL? Dalam keadaan apa kode ini gagal? Dapatkah saya menjelaskannya enam bulan lagi? Deskripsi merge request memuat issue, ringkasan, cara memeriksa, dan pemakaian AI.</p>
+<p>Aturan repositori T9 di slide: main dilindungi, <strong>merge commit tanpa squash</strong> (squash menghapus bukti kontribusi tiap anggota), tanpa rebase pada branch bersama, minimal dua tag, standar tertulis dan ditegakkan.</p>
+<div class="viz" data-viz="m9"></div>
+<h3>Soal latihan</h3>
+<ol>
+<li>Pesan commit &quot;update fix bug final&quot;. Apa kekurangannya dan bagaimana memperbaikinya?</li>
+<li>Mengapa slide menolak squash merge untuk T9?</li>
+<li>Dua orang mengubah <code>denda.py</code>: satu mengubah urutan parameter <code>hitung_denda</code>, satu menambah pemanggilan baru dengan urutan lama. Git tidak melaporkan conflict. Apa namanya, dan bagaimana menangkapnya?</li>
+</ol>
+<details><summary>Jawaban</summary>
+<ol>
+<li>Tidak menyebut jenis, cakupan, alasan, dan issue. Contoh: <code>fix(denda): hitung telat dari tanggal jatuh tempo</code> dengan body alasan (tanggal pinjam membuat denda terlalu besar) dan <code>Refs: #…</code>.</li>
+<li>Squash menggabungkan semua commit menjadi satu, sehingga bukti kontribusi tiap anggota dan riwayat keputusan hilang.</li>
+<li>Conflict semantik. Ditangkap dengan pengujian otomatis yang memeriksa perilaku, dan code review yang membaca kedua perubahan bersama.</li>
+</ol>
+</details>
+<hr />
+<h2 id="m10-perancangan-test-case">M10: Perancangan test case</h2>
+<p>Slide: 12x01 Perancangan Test Case: Partisi, Batas, dan Jalur.</p>
+<h3>Gagasan inti</h3>
+<blockquote>
+<p>Pengujian dapat menunjukkan adanya cacat, tetapi tidak pernah dapat menunjukkan bahwa cacat tidak ada. (Dijkstra, 1970)</p>
+</blockquote>
+<p>Akibatnya, pengujian adalah kegiatan <strong>memilih masukan</strong>: dari tak hingga kemungkinan, masukan mana yang paling mungkin memicu kegagalan?</p>
+<h3>Istilah dasar</h3>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th align="left">Istilah</th>
+<th align="left">Letak</th>
+<th align="left">Contoh</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="left">Kekeliruan (error)</td>
+<td align="left">Tindakan manusia</td>
+<td align="left">Mengira &quot;setelah 30 hari&quot; berarti mulai hari ke-30</td>
+</tr>
+<tr>
+<td align="left">Cacat (defect, fault)</td>
+<td align="left">Di produk kerja</td>
+<td align="left"><code>telat &gt;= ambang</code></td>
+</tr>
+<tr>
+<td align="left">Kegagalan (failure)</td>
+<td align="left">Perilaku saat dijalankan</td>
+<td align="left">Telat 30 hari ditagih Rp35.000</td>
+</tr>
+</tbody>
+</table></div>
+<p>Cacat tidak menimbulkan kegagalan sampai ada masukan yang memicunya. Ariane 5 (1996): modul dari Ariane 4 dipakai ulang tanpa memeriksa rentang nilai (kekeliruan), konversi 64 → 16 bit tanpa perlindungan (cacat), kedua unit berhenti saat terbang (kegagalan).</p>
+<p>Anatomi test case: prasyarat, masukan, <strong>expected result beserta sumbernya</strong>, dan test oracle (sumber yang menentukan expected result). Test suite adalah kumpulan test case untuk satu tujuan.</p>
+<blockquote>
+<p>Expected result dihitung dari spesifikasi sebelum kode dijalankan, bukan disalin dari keluaran kode.</p>
+</blockquote>
+<p>Test yang menyalin keluaran kode akan lulus selamanya, termasuk saat kodenya salah.</p>
+<p>Verifikasi atau validasi ditentukan <strong>acuannya</strong>: membandingkan dengan SKPL adalah verifikasi; menanyakan pustakawan atau mencoba layar bersama petugas adalah validasi.</p>
+<h3>Lima tingkat pengujian (ISTQB)</h3>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th align="left">Tingkat</th>
+<th align="left">Yang diuji</th>
+<th align="left">Acuan</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="left">Komponen (unit)</td>
+<td align="left">Satu fungsi atau modul, terpisah</td>
+<td align="left">Spesifikasi fungsi di DPPL</td>
+</tr>
+<tr>
+<td align="left">Integrasi komponen</td>
+<td align="left">Kerja sama komponen</td>
+<td align="left">Antarmuka, diagram sekuens</td>
+</tr>
+<tr>
+<td align="left">Sistem</td>
+<td align="left">Sistem utuh dari luar</td>
+<td align="left">KF, KNF, skenario use case</td>
+</tr>
+<tr>
+<td align="left">Integrasi sistem</td>
+<td align="left">Dengan sistem lain</td>
+<td align="left">Antarmuka eksternal</td>
+</tr>
+<tr>
+<td align="left">Penerimaan</td>
+<td align="left">Kesesuaian dengan kebutuhan nyata</td>
+<td align="left">Kriteria penerimaan</td>
+</tr>
+</tbody>
+</table></div>
+<p>Tingkat bukan tahap: yang membedakan adalah benda yang diuji dan acuannya, bukan urutan kerja. Regression testing adalah pengujian ulang, di tingkat mana pun.</p>
+<h3>Teknik kotak hitam (dari spesifikasi)</h3>
+<p><strong>Partisi ekuivalen:</strong> kelompok masukan yang diperlakukan sama oleh spesifikasi; ambil satu wakil per partisi. Partisi dibuat <strong>per besaran yang memengaruhi keluaran</strong>, bukan per parameter. Contoh <code>hitung_denda</code>: keterlambatan (≤ 0, 1–30, ≥ 31), denda vs harga (kurang, tidak kurang), kebijakan (umum, dosen).</p>
+<p><strong>Partisi tidak sah</strong> (harga nol, tarif negatif, tanggal kosong) tidak punya oracle di spesifikasi. Ada dua pilihan rancangan: fungsi memeriksa dan melempar eksepsi bernama, atau fungsi menganggap masukan sah dan pemeriksaan dilakukan di lapisan lain (misalnya validasi di lapisan aplikasi).</p>
+<p><strong>Analisis nilai batas:</strong> cacat berkumpul di batas partisi (<code>&lt;</code> yang seharusnya <code>&lt;=</code>). Dua nilai: batas dan tetangganya di partisi seberang; tiga nilai: ditambah tetangga di partisi yang sama.</p>
+<p>Bila spesifikasi ambigu (dua bacaan &quot;setelah 30 hari&quot;): tulis pertanyaan dengan kedua bacaan dan angkanya, ajukan ke pemilik proses; sementara itu pakai bacaan kode dan <strong>catat asumsinya di test case</strong>; setelah dijawab, perbaiki teks kebutuhan. Jangan memutuskan ambiguitas diam-diam.</p>
+<h3>Teknik kotak putih (dari struktur kode)</h3>
+<p>Graf alir kendali: simpul = blok pernyataan berurutan, sisi = perpindahan, semua return menuju satu simpul keluar. <strong>V(G) = E − N + 2</strong> (satu fungsi) = jumlah keputusan + 1. Jalur dasar (basis path) adalah himpunan jalur bebas linear; satu test case per jalur.</p>
+<p>Yang tidak terlihat pada graf: keputusan di dalam pemanggilan fungsi (<code>min</code>, ekspresi kondisional, <code>and</code>/<code>or</code>). Bila baris terakhir keliru menjadi <code>return denda</code>, ketiga test jalur dasar tetap lulus.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th align="left">Kotak hitam tidak menjangkau</th>
+<th align="left">Kotak putih tidak menjangkau</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="left">Keputusan yang hanya ada di kode</td>
+<td align="left">Aturan yang tidak ditulis sebagai cabang</td>
+</tr>
+<tr>
+<td align="left"></td>
+<td align="left">Aturan yang lupa ditulis (tidak punya jalur)</td>
+</tr>
+</tbody>
+</table></div>
+<p>V(G) adalah batas atas jumlah test untuk branch coverage dan batas bawah untuk basis path.</p>
+<h3>Kecukupan test suite</h3>
+<ul>
+<li><strong>Coverage</strong> (statement, branch) hanya menjawab bagian mana yang belum pernah dijalankan; tidak memeriksa apakah hasil dibandingkan dengan benar. <code>assert denda &gt;= 0</code> pada tiga masukan bisa mencapai 100% cabang. Ketika ukuran test suite dikendalikan, korelasi coverage dengan kemampuan menangkap cacat hanya rendah sampai sedang (Inozemtseva &amp; Holmes 2014). Pakai untuk menemukan bagian yang kurang diuji, <strong>bukan sebagai target mutu</strong>.</li>
+<li><strong>Mutation testing:</strong> buat salinan kode dengan satu cacat tanam (mutant). Mutant terbunuh bila sedikitnya satu test gagal; hidup bila semua lulus. Mutant ekuivalen berbeda kode tetapi sama perilaku. Tiga test suite dengan coverage sama dapat membunuh 4, 2, dan 0 dari 5 mutant.</li>
+<li><strong>Argumen kecukupan:</strong> tiap aturan punya test, tiap batas diuji di kedua sisi (asumsi tercatat), tiap jalur dasar dijalankan, mutant terbunuh, dan batas pengujian disebut.</li>
+</ul>
+<h3>Verifikasi formal</h3>
+<p>Membuktikan untuk <strong>semua</strong> masukan, bukan sejumlah titik. Dua keluarga: model checking (semua keadaan model diperiksa otomatis; AWS memakai TLA+ menemukan cacat DynamoDB dengan jejak 35 langkah) dan verifikasi deduktif (kode dibuktikan memenuhi spesifikasi; seL4 sekitar 8.700 baris C dengan 200.000 baris bukti). Batasnya: bukti hanya sekuat spesifikasinya, bergantung pada kompilator dan perangkat keras, dan jauh lebih mahal. Bentuk ringannya adalah pemeriksa tipe, yang tetap tidak mengenali dua tanggal yang tertukar.</p>
+<p>Kesalahan yang berulang: expected result disalin dari keluaran kode, partisi per parameter, hanya nilai tengah yang diuji, ambiguitas diputuskan diam-diam, V(G) dianggap jumlah test yang cukup, coverage 100% dianggap bukti benar, satu test case menguji banyak hal.</p>
+<div class="viz" data-viz="m10"></div>
+<h3>Soal latihan</h3>
+<ol>
+<li>Tentukan partisi dan nilai batas untuk syarat &quot;telat ≥ 31 hari dan belum pernah ditegur&quot;.</li>
+<li>Test suite mencapai 100% cabang pada <code>hitung_denda</code>. Apakah itu berarti <code>hitung_denda</code> benar?</li>
+<li>&quot;Pustakawan mencoba layar pengembalian dan berkata dendanya terlalu berat.&quot; Tingkat apa, acuannya apa, verifikasi atau validasi?</li>
+</ol>
+<details><summary>Jawaban</summary>
+<ol>
+<li>Partisi keterlambatan: &lt; 31 dan ≥ 31; teguran: sudah dan belum. Nilai batas: 30 dan 31 hari (ditambah 32 untuk tiga nilai) dengan belum ditegur, plus satu kasus telat ≥ 31 yang sudah ditegur.</li>
+<li>Tidak. Coverage hanya menunjukkan semua cabang dijalankan, bukan bahwa hasilnya dibandingkan dengan expected result yang benar. Kekuatan test perlu dilihat dari asersinya atau dengan mutation testing.</li>
+<li>Tingkat penerimaan; acuannya kebutuhan nyata pengguna; validasi.</li>
+</ol>
+</details>
+<hr />
+<h2 id="lampiran-glosarium-singkat">Lampiran: glosarium singkat</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th align="left">Istilah</th>
+<th align="left">Arti ringkas</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="left">ADR</td>
+<td align="left">Catatan satu keputusan arsitektur: konteks, keputusan, konsekuensi</td>
+</tr>
+<tr>
+<td align="left">Aturan domain</td>
+<td align="left">Aturan yang berlaku tanpa sistem; sistem menegakkannya</td>
+</tr>
+<tr>
+<td align="left">Baseline</td>
+<td align="left">Produk kerja yang sudah ditinjau dan disetujui; acuan terkendali</td>
+</tr>
+<tr>
+<td align="left">Coverage</td>
+<td align="left">Proporsi kode yang dijalankan oleh test</td>
+</tr>
+<tr>
+<td align="left">DoD</td>
+<td align="left">Definition of Done, syarat sesuatu dianggap selesai</td>
+</tr>
+<tr>
+<td align="left">EARS</td>
+<td align="left">Cetakan kalimat kebutuhan: Ubiquitous, Event, State, Optional, Unwanted</td>
+</tr>
+<tr>
+<td align="left">Enkapsulasi</td>
+<td align="left">Data objek dilindungi objek itu sendiri</td>
+</tr>
+<tr>
+<td align="left">Fan-in / fan-out</td>
+<td align="left">Jumlah modul yang bergantung pada / menjadi tempat bergantung sebuah modul</td>
+</tr>
+<tr>
+<td align="left">Information hiding</td>
+<td align="left">Pemanggil meminta apa tanpa tahu bagaimana; keputusan yang mungkin berubah disembunyikan</td>
+</tr>
+<tr>
+<td align="left">Irisan</td>
+<td align="left">Potongan vertikal use case yang dapat dibangun dan diuji utuh</td>
+</tr>
+<tr>
+<td align="left">Jalur eksepsi</td>
+<td align="left">Jalur yang tujuannya tidak tercapai tetapi sistem berperilaku terdefinisi</td>
+</tr>
+<tr>
+<td align="left">Kohesi</td>
+<td align="left">Seberapa erat isi modul melayani satu tujuan</td>
+</tr>
+<tr>
+<td align="left">Kontrak objek</td>
+<td align="left">Syarat pakai dan pasca-akibat sebuah tanggung jawab</td>
+</tr>
+<tr>
+<td align="left">Late binding</td>
+<td align="left">Perilaku dipilih penerima pesan saat program berjalan</td>
+</tr>
+<tr>
+<td align="left">Model domain anemik</td>
+<td align="left">Objek domain hanya kantong data, semua perilaku di pengendali</td>
+</tr>
+<tr>
+<td align="left">Mutant</td>
+<td align="left">Salinan kode dengan satu cacat tanam untuk mengukur daya tangkap test</td>
+</tr>
+<tr>
+<td align="left">Oracle</td>
+<td align="left">Sumber yang menentukan expected result</td>
+</tr>
+<tr>
+<td align="left">Skenario atribut mutu</td>
+<td align="left">Tuntutan mutu enam bagian: sumber, stimulus, artefak, lingkungan, respons, ukuran</td>
+</tr>
+<tr>
+<td align="left">Syarat jaga</td>
+<td align="left">Kondisi yang harus benar agar transisi terjadi</td>
+</tr>
+<tr>
+<td align="left">Taktik</td>
+<td align="left">Keputusan rancangan yang menyasar satu kepedulian mutu</td>
+</tr>
+<tr>
+<td align="left">Trade-off</td>
+<td align="left">Pilihan yang membantu satu ukuran dan menghambat ukuran lain</td>
+</tr>
+<tr>
+<td align="left">Utang teknis</td>
+<td align="left">Perbaikan yang sengaja ditunda dan dibayar kemudian lebih mahal</td>
+</tr>
+<tr>
+<td align="left">V(G)</td>
+<td align="left">Kompleksitas siklomatik: keputusan + 1 untuk satu fungsi</td>
+</tr>
+<tr>
+<td align="left">Validasi</td>
+<td align="left">Membangun produk yang benar (acuan kebutuhan nyata)</td>
+</tr>
+<tr>
+<td align="left">Verifikasi</td>
+<td align="left">Membangun produk dengan benar (acuan spesifikasi)</td>
+</tr>
+</tbody>
+</table></div>
+</main><script>// Satu widget per milestone. Tiap widget: tebak dulu, baru lihat hasilnya.
+const el = (tag, attrs = {}, ...kids) => {
+  const n = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs)) {
+    if (k.startsWith('on')) n.addEventListener(k.slice(2), v);
+    else n.setAttribute(k, v);
+  }
+  n.append(...kids.flat());
+  return n;
+};
+const btn = (label, onclick) => el('button', { type: 'button', onclick }, label);
+const out = () => el('div', { class: 'out', 'aria-live': 'polite' });
+const press = (group, active) => group.forEach(b => b.setAttribute('aria-pressed', b === active));
+
+// Pilihan bertombol: satu aktif, hasil digambar ulang.
+function tabs(items, render) {
+  const box = out();
+  const bs = items.map((it, i) => btn(it[0], () => { press(bs, bs[i]); box.replaceChildren(...render(it)); }));
+  bs[0].click();
+  return [el('div', { class: 'row' }, bs), box];
+}
+
+// Kuis golongkan: [soal, indeks jawaban, alasan].
+function quiz(choices, items) {
+  const score = el('p', { class: 'score', 'aria-live': 'polite' });
+  const result = new Map();
+  const tally = () => {
+    score.textContent = `Benar ${[...result.values()].filter(Boolean).length} dari ${items.length} (dijawab ${result.size})`;
+  };
+  tally();
+  const rows = items.map(([q, ans, why], i) => {
+    const fb = out();
+    const bs = choices.map((c, j) => btn(c, () => {
+      press(bs, bs[j]);
+      if (!result.has(i)) result.set(i, j === ans); // hanya tebakan pertama dihitung
+      fb.className = 'out ' + (j === ans ? 'ok' : 'no');
+      fb.textContent = j === ans ? `Tepat. ${why}` : 'Belum. Coba alasan lain.';
+      tally();
+    }));
+    return el('div', { class: 'item' }, el('p', {}, q), el('div', { class: 'row' }, bs), fb);
+  });
+  return [...rows, score];
+}
+
+function slider(label, min, max, step, value, oninput) {
+  const val = el('strong', {}, String(value));
+  const input = el('input', { type: 'range', min, max, step, value, oninput: e => { val.textContent = e.target.value; oninput(+e.target.value); } });
+  return el('label', { class: 'slider' }, el('span', {}, label + ': ', val), input);
+}
+
+const VIZ = {
+  m1: ['Kapan sesuatu yang berjalan pertama kali terlihat?', () => tabs([
+    ['Waterfall', 'AAAARRKKKKUU', 'Umpan balik atas produk baru datang di ujung. Salah paham kebutuhan paling mahal di sini.'],
+    ['Inkremental', 'AARKUiRKUiUi', 'Lingkup dikomit di awal, fungsi diserahkan bertahap.'],
+    ['Scrum', 'RKUiRKUiRKUi', 'Tiap sprint berakhir dengan increment yang memenuhi Definition of Done.'],
+    ['Waterfall menyamar', 'AAAAAAKKKKUU', 'Berlabel sprint, tetapi uji pembedanya gagal: akhir sprint 1 sampai 6 tidak punya apa pun yang berjalan.'],
+  ], ([name, plan, note]) => {
+    const kind = { A: 'Analisis', R: 'Rancang', K: 'Kode', U: 'Uji', i: 'Increment berjalan' };
+    // 'Ui' berarti uji lalu increment: huruf i menandai kotak sebelumnya, bukan kotak baru.
+    const cells = [];
+    for (const c of plan) c === 'i' ? cells.at(-1).inc = true : cells.push({ c });
+    if (!cells.some(x => x.inc)) cells.at(-1).inc = true;
+    return [
+      el('div', { class: 'timeline' }, cells.map(x => el('span', { class: 'cell k' + x.c + (x.inc ? ' inc' : '') }, kind[x.c] + (x.inc ? ' ★' : '')))),
+      el('p', {}, `★ = ada yang berjalan. ${note}`),
+    ];
+  })],
+
+  m2: ['Pemilih pola EARS: jawab berurutan, "ya" pertama menang', () => {
+    const steps = [
+      ['Berlaku terus-menerus, tanpa pemicu atau syarat?', 'Ubiquitous', 'Sistem harus …', 'Sistem harus menyimpan kata sandi sebagai hash bersalt.'],
+      ['Dipicu oleh satu kejadian?', 'Event-driven', 'Ketika ⟨pemicu⟩, sistem harus …', 'Ketika anggota mengembalikan buku, sistem harus menghitung denda.'],
+      ['Berlaku selama suatu keadaan bertahan?', 'State-driven', 'Selama ⟨keadaan⟩, sistem harus …', 'Selama anggota berstatus diblokir, sistem harus menolak peminjaman.'],
+      ['Hanya bila suatu fitur tersedia?', 'Optional feature', 'Jika tersedia ⟨fitur⟩, sistem harus …', 'Jika tersedia pemindai kartu, sistem harus membaca nomor anggota darinya.'],
+      ['Menanggapi kondisi yang tidak diinginkan?', 'Unwanted behaviour', 'Bila ⟨kondisi⟩, maka sistem harus …', 'Bila penyimpanan gagal, maka sistem harus mempertahankan isian dan memberi pesan.'],
+    ];
+    const box = out();
+    const ask = i => {
+      if (i === steps.length) return box.replaceChildren(el('p', {}, 'Tidak ada yang cocok: periksa apakah ini batasan atau aturan domain, atau kalimatnya memuat lebih dari satu kebutuhan.'), btn('Ulangi', () => ask(0)));
+      const [q, name, tpl, ex] = steps[i];
+      box.replaceChildren(el('p', {}, `${i + 1}. ${q}`), el('div', { class: 'row' },
+        btn('Ya', () => box.replaceChildren(el('p', {}, el('strong', {}, name), `: ${tpl}`), el('p', {}, `Contoh: ${ex}`), btn('Ulangi', () => ask(0)))),
+        btn('Tidak', () => ask(i + 1))));
+    };
+    ask(0);
+    return [el('p', {}, 'Pikirkan satu kebutuhan, lalu telusuri.'), box];
+  }],
+
+  m3: ['Jalur apa ini? Tanya satu hal: tujuan aktor tercapai atau tidak', () => quiz(['Normal', 'Alternatif', 'Eksepsi'], [
+    ['Use case "Meminjam buku": kartu valid, buku tersedia, pinjaman tercatat.', 0, 'Semua berjalan sesuai harapan.'],
+    ['Kartu rusak, petugas mengetik nomor anggota, pinjaman tercatat.', 1, 'Cara lain, tujuan tetap tercapai.'],
+    ['Anggota sudah mencapai batas pinjaman, sistem menolak dengan alasan.', 2, 'Tujuan tidak tercapai, perilaku sistem terdefinisi.'],
+    ['Basis data tidak merespons saat menyimpan, sistem memberi pesan dan tidak mengubah data.', 2, 'Kegagalan eksternal: jenis eksepsi yang paling sering terlupa.'],
+  ])],
+
+  m4: ['Tebak stereotipe perannya', () => quiz(['Information holder', 'Service provider', 'Controller', 'Interfacer'], [
+    ['Anggota: menyimpan nama, jenis, dan jumlah pinjaman aktifnya.', 0, 'Peran dominannya mengetahui.'],
+    ['PenghitungDenda: menerima tanggal dan tarif, mengembalikan nilai denda.', 1, 'Komputasi atas permintaan.'],
+    ['LayananPeminjaman: memutuskan apakah pinjaman boleh dan mengarahkan objek lain.', 2, 'Mengambil keputusan.'],
+    ['GerbangSurel: meneruskan pemberitahuan ke server surel.', 3, 'External interfacer.'],
+  ])],
+
+  m5: ['Cacat apa pada kalimat kebutuhan ini?', () => quiz(['Menyebut cara', 'Tidak terukur', 'Tidak atomik', 'Sudah baik'], [
+    ['Sistem harus menyimpan peminjaman di tabel MySQL bernama loan.', 0, 'Teknologi dan struktur tabel adalah urusan rancangan.'],
+    ['Laporan harus tampil dengan cepat.', 1, '"Cepat" tanpa ukuran, ambang, dan cara ukur.'],
+    ['Sistem harus mencatat pengembalian dan mengirim rekap bulanan.', 2, 'Dua kebutuhan dalam satu kalimat.'],
+    ['Ketika Laporan Harian dibuka pada volume 10.000 transaksi, sistem harus menampilkannya dalam ≤ 3 detik (p95).', 3, 'Pemicu, beban, respons, ambang, dan cara ukur tertulis.'],
+  ])],
+
+  m6: ['Keandalan komponen seri, dan harga redundansi', () => {
+    const a = { app: 0.99, db: 0.99, pay: 0.95 };
+    let backup = false;
+    const box = out();
+    const draw = () => {
+      const pay = backup ? 1 - (1 - a.pay) ** 2 : a.pay;
+      const total = a.app * a.db * pay;
+      box.replaceChildren(
+        el('div', { class: 'chain' }, [['Aplikasi', a.app], ['Basis data', a.db], [backup ? 'Pembayaran ×2' : 'Pembayaran', pay]].map(([n, v]) => el('span', {}, `${n} ${v.toFixed(4)}`))),
+        el('meter', { min: 0.7, max: 1, value: total }),
+        el('p', {}, `Sistem: ${(total * 100).toFixed(2)}% tersedia, kira-kira ${((1 - total) * 720).toFixed(1)} jam mati per 30 hari.`));
+    };
+    const check = el('input', { type: 'checkbox', onchange: e => { backup = e.target.checked; draw(); } });
+    draw();
+    return [
+      el('p', {}, 'Tebak dulu: komponen mana yang paling menguntungkan bila digandakan?'),
+      slider('Aplikasi', 0.9, 0.999, 0.001, a.app, v => { a.app = v; draw(); }),
+      slider('Basis data', 0.9, 0.999, 0.001, a.db, v => { a.db = v; draw(); }),
+      slider('Layanan pembayaran', 0.9, 0.999, 0.001, a.pay, v => { a.pay = v; draw(); }),
+      el('label', {}, check, ' Tambah layanan pembayaran cadangan (anggap gagalnya saling bebas; harga: dua kontrak, dua integrasi)'),
+      box,
+    ];
+  }],
+
+  m7: ['Telusuri diagram sekuens pesan demi pesan', () => {
+    const who = ['Petugas', 'LayarPinjam', 'LayananPinjam', 'Anggota', 'Peminjaman'];
+    const common = [[0, 1, 'pinjam(noAnggota, kode)'], [1, 2, 'pinjam(noAnggota, kode)'], [2, 3, 'bolehPinjam()']];
+    const paths = {
+      'Boleh pinjam': [...common, [3, 2, 'ya', 1], [2, 4, '«create» (anggota, kode)'], [2, 1, 'jatuhTempo', 1], [1, 0, 'tampilkan bukti', 1]],
+      'Ditolak': [...common, [3, 2, 'tidak', 1], [2, 1, 'alasan penolakan', 1], [1, 0, 'tampilkan alasan', 1]],
+    };
+    const NS = 'http://www.w3.org/2000/svg';
+    const s = (tag, attrs, text) => { const n = document.createElementNS(NS, tag); for (const k in attrs) n.setAttribute(k, attrs[k]); if (text) n.textContent = text; return n; };
+    return tabs(Object.entries(paths), ([name, msgs]) => {
+      const x = i => 70 + i * 140, h = 70 + msgs.length * 36;
+      const svg = s('svg', { viewBox: `0 0 700 ${h}`, role: 'img', 'aria-label': `Diagram sekuens jalur ${name}` });
+      who.forEach((w, i) => svg.append(s('rect', { x: x(i) - 62, y: 4, width: 124, height: 28, class: 'box' }), s('text', { x: x(i), y: 23 }, w), s('line', { x1: x(i), y1: 32, x2: x(i), y2: h, class: 'life' })));
+      let shown = 0;
+      const info = el('p', {}, 'Tebak pesan berikutnya, lalu tekan tombol.');
+      const next = btn('Pesan berikutnya', () => {
+        if (shown === msgs.length) return;
+        const [a, b, label, reply] = msgs[shown], y = 58 + shown * 36, d = x(b) > x(a) ? -8 : 8;
+        svg.append(s('line', { x1: x(a), y1: y, x2: x(b), y2: y, class: reply ? 'msg reply' : 'msg' }),
+          s('path', { d: `M${x(b) + d} ${y - 5}L${x(b)} ${y}L${x(b) + d} ${y + 5}`, class: 'head' }),
+          s('text', { x: (x(a) + x(b)) / 2, y: y - 6 }, label));
+        shown++;
+        info.textContent = shown < msgs.length ? `${shown} dari ${msgs.length}. Garis putus-putus = balikan.`
+          : name === 'Ditolak' ? 'Selesai. Perhatikan: tidak ada «create», sesuai kontrak (syarat gagal berarti tidak ada perubahan).'
+          : 'Selesai. Tiap panah penuh harus menjadi operasi di kelas penerima.';
+      });
+      return [el('div', { class: 'scroll' }, svg), next, info];
+    });
+  }],
+
+  m8: ['Mesin keadaan Peminjaman: picu kejadian, lalu cari sel yang belum diputuskan', () => {
+    const states = ['Berjalan', 'Terlambat', 'Selesai', 'Hilang'];
+    const events = ['jatuh tempo lewat', 'dikembalikan', 'dilaporkan hilang', 'diperpanjang'];
+    const T = { Berjalan: ['Terlambat', 'Selesai', 'Hilang', 'Berjalan'], Terlambat: ['–', 'Selesai', 'Hilang', '?'], Selesai: ['–', '✗', '✗', '✗'], Hilang: ['–', '?', '✗', '✗'] };
+    let now = 'Berjalan';
+    const box = out();
+    const draw = (msg = 'Keadaan awal.') => {
+      box.replaceChildren(
+        el('div', { class: 'chain' }, states.map(s => el('span', { class: s === now ? 'now' : '' }, s))),
+        el('p', {}, msg),
+        el('div', { class: 'scroll' }, el('table', {},
+          el('tr', {}, el('th', {}, 'Keadaan'), events.map(e => el('th', {}, e))),
+          states.map(s => el('tr', { class: s === now ? 'now' : '' }, el('th', {}, s), T[s].map(c => el('td', {}, c.length > 1 ? '→ ' + c : c)))))));
+    };
+    const fire = i => {
+      const c = T[now][i];
+      if (c === '–') return draw('Diabaikan dengan sengaja.');
+      if (c === '✗') return draw('Mustahil: bila terjadi, catat sebagai anomali.');
+      if (c === '?') return draw('Belum diputuskan. Ini pertanyaan kebutuhan untuk pemilik proses.');
+      const from = now; now = c; draw(`${from} → ${c}`);
+    };
+    draw();
+    return [el('div', { class: 'row' }, events.map((e, i) => btn(e, () => fire(i))), btn('Ulangi', () => { now = 'Berjalan'; draw(); })), box];
+  }],
+
+  m9: ['Pemeriksa pesan commit', () => {
+    const box = out();
+    const check = msg => {
+      const [subject, ...rest] = msg.split('\n');
+      const rules = [
+        ['Berpola jenis(cakupan): deskripsi', /^(feat|fix|docs|test|refactor|style|chore|perf|build|ci)(\([^)]+\))?!?: \S/.test(subject)],
+        ['Subjek tanpa "dan" (satu perubahan)', subject !== '' && !/\b(dan|and)\b/i.test(subject)],
+        ['Subjek paling panjang 72 karakter', subject !== '' && subject.length <= 72],
+        ['Body menjelaskan alasan', rest.some(l => l.trim() && !/^refs:/i.test(l.trim()))],
+        ['Footer Refs: #nomor', /^refs: #\d+/im.test(msg)],
+      ];
+      box.replaceChildren(el('ul', {}, rules.map(([t, ok]) => el('li', { class: ok ? 'ok' : 'no' }, `${ok ? '✓' : '✗'} ${t}`))));
+    };
+    const area = el('textarea', { rows: 5, 'aria-label': 'Pesan commit', oninput: e => check(e.target.value) });
+    area.value = 'update fix bug dan rapikan';
+    check(area.value);
+    return [el('p', {}, 'Perbaiki pesan di bawah sampai semua syarat terpenuhi. Pemeriksa ini hanya melihat bentuk, bukan apakah alasannya benar.'), area, box];
+  }],
+
+  m10: ['Laboratorium nilai batas: bunuh semua mutant', () => {
+    const spec = s => s >= 70;
+    const mutants = [['skor > 70', s => s > 70], ['skor >= 69', s => s >= 69], ['skor >= 71', s => s >= 71], ['skor == 70', s => s === 70]];
+    const tests = new Set();
+    let value = 50;
+    const box = out();
+    const draw = () => {
+      const t = [...tests].sort((a, b) => a - b);
+      const alive = mutants.filter(([, f]) => t.every(s => f(s) === spec(s)));
+      box.replaceChildren(
+        el('p', {}, 'Test suite: ', t.length ? t.map(s => btn(`${s} → ${spec(s) ? 'lulus' : 'ulang'} ✕`, () => { tests.delete(s); draw(); })) : 'masih kosong'),
+        el('ul', {}, mutants.map(m => { const live = alive.includes(m); return el('li', { class: live ? 'no' : 'ok' }, `${m[0]}: ${live ? 'masih hidup' : 'terbunuh'}`); })),
+        el('p', {}, el('strong', {}, !alive.length ? `Semua terbunuh dengan ${t.length} test. Bisakah dengan lebih sedikit? Angka mana yang paling berharga?` : `${alive.length} mutant masih hidup.`)));
+    };
+    draw();
+    return [
+      el('p', {}, 'Spesifikasi: lulus bila skor ≥ 70. Expected result diambil dari spesifikasi, bukan dari kode. Pilih masukan sesedikit mungkin.'),
+      slider('Masukan skor', 0, 100, 1, value, v => { value = v; }),
+      el('div', { class: 'row' }, btn('Tambah sebagai test', () => { tests.add(value); draw(); }), btn('Kosongkan', () => { tests.clear(); draw(); })),
+      box,
+    ];
+  }],
+};
+
+for (const node of document.querySelectorAll('[data-viz]')) {
+  const [title, make] = VIZ[node.dataset.viz];
+  node.append(el('p', { class: 'viz-title' }, 'Coba: ' + title), ...make());
+}
+</script></body></html>
