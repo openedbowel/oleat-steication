@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Cheatsheet RPL</title>
+<style>
+:root { --bg:#fbfaf7; --fg:#1d1d1b; --card:#fff; --line:#ddd8cd; --accent:#8a3b12; --soft:#f4ede2; }
+@media (prefers-color-scheme: dark) { :root { --bg:#171614; --fg:#e9e6df; --card:#211f1c; --line:#3a362f; --accent:#f0a574; --soft:#2c2721; } }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--fg); font: 15px/1.45 system-ui, "Segoe UI", sans-serif; }
+header { position: sticky; top: 0; background: var(--bg); border-bottom: 1px solid var(--line); padding: .6rem 16px; display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; z-index: 1; }
+h1 { font-size: 1.1rem; margin: 0 auto 0 0; }
+button { font: inherit; padding: .3rem .8rem; border: 1px solid var(--line); border-radius: 8px; background: var(--soft); color: var(--fg); cursor: pointer; }
+button[aria-pressed="true"] { background: var(--accent); color: var(--bg); }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+main { columns: 24rem; column-gap: 12px; padding: 12px 16px; max-width: 1300px; margin: 0 auto; }
+section { break-inside: avoid; background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: .6rem .8rem; margin-bottom: 12px; }
+h2 { font-size: 1rem; color: var(--accent); margin: 0 0 .4rem; }
+table { width: 100%; border-collapse: collapse; }
+th, td { border-top: 1px solid var(--line); padding: .25rem .3rem; text-align: left; vertical-align: top; }
+th { width: 34%; font-weight: 600; }
+.jembatan { margin: .5rem 0 0; padding: .3rem .5rem; background: var(--soft); border-radius: 6px; }
+.hafal td:not(.buka), .hafal .jembatan:not(.buka) { color: transparent; background: var(--soft); cursor: pointer; user-select: none; }
+@media print {
+  :root { --bg:#fff; --fg:#000; --card:#fff; --line:#999; --accent:#000; --soft:#eee; }
+  body { font-size: 9pt; } header button, #skor { display: none; } header { position: static; }
+  main { columns: 2; padding: 0; } .hafal td, .hafal .jembatan { color: var(--fg) !important; background: none !important; }
+}
+</style>
+</head>
+<body>
+<header>
+  <h1>Cheatsheet IF2150 RPL</h1>
+  <span id="skor" aria-live="polite"></span>
+  <button id="mode" type="button" aria-pressed="false">Mode hafalan</button>
+  <button id="tutup" type="button">Tutup semua</button>
+  <button type="button" onclick="print()">Cetak</button>
+</header>
+<main>
+
+<section><h2>M1 · Disiplin dan proses</h2><table>
+<tr><th>Perangkat lunak (IEEE)</th><td>Program, prosedur, dokumentasi, data</td></tr>
+<tr><th>RPL</th><td>Pendekatan sistematis, terdisiplin, terukur pada pengembangan, operasi, pemeliharaan</td></tr>
+<tr><th>Lapisan RPL (bawah ke atas)</th><td>Fokus mutu → proses → metode → alat</td></tr>
+<tr><th>Reeves</th><td>Kode sumber adalah rancangan; build hampir gratis</td></tr>
+<tr><th>Naur</th><td>Utang teori: pemahaman tidak pulih penuh dari kode</td></tr>
+<tr><th>4 sumbu model proses</th><td>Kadens, unit komitmen, cara melunasi ketidakpastian, bukti kemajuan</td></tr>
+<tr><th>Scrum</th><td>3 akuntabilitas (PO, SM, Developers), 5 event, 3 artefak + komitmen</td></tr>
+<tr><th>Komitmen artefak</th><td>Product Backlog→Product Goal; Sprint Backlog→Sprint Goal; Increment→DoD</td></tr>
+<tr><th>Uji waterfall menyamar</th><td>Di akhir tiap sprint, adakah yang berjalan?</td></tr>
+</table><p class="jembatan">Jembatan: AI itu penguat. Merasa cepat ≠ terukur cepat.</p></section>
+
+<section><h2>M2 · Kebutuhan</h2><table>
+<tr><th>4 aktivitas</th><td>Elisitasi, analisis & spesifikasi, validasi, manajemen (berputar)</td></tr>
+<tr><th>Pengetahuan → teknik</th><td>Eksplisit→wawancara; tacit→observasi; terlupakan→artefak/log; belum ada→prototipe</td></tr>
+<tr><th>Jenis kebutuhan</th><td>F (layanan), NF (mutu), batasan, aturan domain</td></tr>
+<tr><th>EARS</th><td>Harus / Ketika / Selama / Jika tersedia / Bila…maka</td></tr>
+<tr><th>Kebutuhan baik</th><td>Perlu, tidak ambigu, atomik, layak, dapat diverifikasi, tertelusur</td></tr>
+<tr><th>4 cara verifikasi</th><td>Inspeksi, analisis, demonstrasi, pengujian</td></tr>
+<tr><th>6 unsur NF terukur</th><td>Pemicu, beban, respons, ukuran, ambang, cara ukur</td></tr>
+<tr><th>Kriteria penerimaan</th><td>Diberikan – ketika – maka</td></tr>
+<tr><th>ISO 25010:2023</th><td>9: functional suitability, performance, compatibility, interaction capability, reliability, security, maintainability, flexibility, safety</td></tr>
+</table><p class="jembatan">Jembatan EARS: Selalu, Kejadian, Keadaan, Fitur, Gangguan.</p></section>
+
+<section><h2>M3 · Use case</h2><table>
+<tr><th>Aktor</th><td>Peran di luar batas sistem, bukan orang</td></tr>
+<tr><th>Use case</th><td>Tujuan bernilai bagi aktor, bukan langkah atau layar</td></tr>
+<tr><th>2 uji tingkat</th><td>Uji jeda, uji nilai</td></tr>
+<tr><th>«include»</th><td>Wajib, dipakai bersama; panah dasar → disertakan</td></tr>
+<tr><th>«extend»</th><td>Opsional; panah perluasan → dasar</td></tr>
+<tr><th>Normal</th><td>Semua lancar; tepat satu</td></tr>
+<tr><th>Alternatif</th><td>Cara lain, tujuan tercapai</td></tr>
+<tr><th>Eksepsi</th><td>Tujuan gagal, perilaku terdefinisi; min. 2 (masukan, eksternal)</td></tr>
+<tr><th>Anatomi skenario</th><td>Pemicu, pra-kondisi, langkah, pasca-kondisi</td></tr>
+<tr><th>4 kesalahan</th><td>Langkah UI jadi UC; CRUD dipecah; include untuk langkah; elemen menggantung</td></tr>
+<tr><th>Keterlacakan</th><td>Dua arah (ISO 29148): kebutuhan ↔ UC ↔ uji ↔ kode</td></tr>
+</table><p class="jembatan">Jembatan: include = ikut selalu; extend = ekstra kadang-kadang.</p></section>
+
+<section><h2>M4 · Objek</h2><table>
+<tr><th>3 pilar</th><td>Pengiriman pesan, enkapsulasi/information hiding, late binding</td></tr>
+<tr><th>Tanggung jawab</th><td>Mengetahui dan melakukan</td></tr>
+<tr><th>Kontrak</th><td>Syarat pakai + pasca-akibat; syarat gagal → tak ada perubahan</td></tr>
+<tr><th>CRC</th><td>Class, Responsibilities, Collaborators</td></tr>
+<tr><th>6 stereotipe</th><td>Information holder, structurer, service provider, coordinator, controller, interfacer</td></tr>
+<tr><th>Relasi</th><td>◆ mati bersama; ◇ hidup sendiri; △ generalisasi; putus-putus = pakai sementara</td></tr>
+<tr><th>Gaya kendali</th><td>Terpusat, didelegasikan (awal yang baik), tersebar</td></tr>
+<tr><th>4 lapisan</th><td>Presentation, application, domain, technical services</td></tr>
+<tr><th>Model anemik</th><td>Objek hanya data, perilaku di pengendali</td></tr>
+</table><p class="jembatan">Jembatan stereotipe: tahu, susun, layani, koordinasi, kendali, antarmuka.</p></section>
+
+<section><h2>M5 · SRS / SKPL</h2><table>
+<tr><th>Isi</th><td>Apa, bukan bagaimana</td></tr>
+<tr><th>Template</th><td>Tak ada jawaban baku; analisis audiens</td></tr>
+<tr><th>Kategori</th><td>F; NF (batasan teknologi, kualitas layanan); aturan domain</td></tr>
+<tr><th>Gaya ekspresi</th><td>Bebas, terstruktur, kriteria penerimaan, model</td></tr>
+<tr><th>Sifat per kebutuhan</th><td>Tidak ambigu, terverifikasi, atomik, mengikat, nyata, kosakata pemangku kepentingan</td></tr>
+<tr><th>Sifat kumpulan</th><td>Lengkap, ringkas, konsisten internal & eksternal, layak</td></tr>
+<tr><th>Baseline</th><td>Disepakati; perubahan dikendalikan dan dicatat</td></tr>
+</table></section>
+
+<section><h2>M6 · Arsitektur</h2><table>
+<tr><th>Definisi</th><td>Keputusan yang mahal diubah</td></tr>
+<tr><th>Penentu</th><td>Atribut mutu, bukan fungsi</td></tr>
+<tr><th>Skenario mutu (6)</th><td>Sumber, stimulus, artefak, lingkungan, respons, ukuran</td></tr>
+<tr><th>Urutan</th><td>Atribut → skenario → kepedulian → taktik → pola → ukuran</td></tr>
+<tr><th>Keandalan</th><td>Deteksi, pulihkan, cegah</td></tr>
+<tr><th>Seri / cadangan</th><td>Seri: kalikan. Dua paralel: 1 − (1 − a)²</td></tr>
+<tr><th>Parnas</th><td>Tiap modul menyembunyikan satu keputusan yang mungkin berubah</td></tr>
+<tr><th>Gaya (+ / −)</th><td>Berlapis: pelihara / kinerja. Klien–server: skala / ketersediaan. Repositori: konsistensi / titik gagal. Pub–sub: luwes / urutan. Microservices: deploy terpisah / sederhana</td></tr>
+<tr><th>MVC</th><td>Pola antarmuka, bukan arsitektur sistem</td></tr>
+<tr><th>ADR</th><td>Judul, status, konteks, keputusan, konsekuensi (+ dan −)</td></tr>
+<tr><th>4+1</th><td>Logis, proses, pengembangan, fisik + skenario</td></tr>
+</table><p class="jembatan">Jembatan 4+1: LPPF + S.</p></section>
+
+<section><h2>M7 · Sekuens, komponen, deployment</h2><table>
+<tr><th>Lifeline sah (solusi)</th><td>Aktor atau kelas/komponen; bukan "Front End" atau tabel</td></tr>
+<tr><th>Panah penuh</th><td>Ada kebergantungan, ada operasinya, tidak melompati lapisan</td></tr>
+<tr><th>Fragmen</th><td>alt pilih satu; opt bila benar; loop ulang; ref rujuk</td></tr>
+<tr><th>5 pemeriksaan</th><td>Lifeline, pesan, kebergantungan, langkah, eksepsi</td></tr>
+<tr><th>Bola / soket</th><td>Disediakan / diperlukan</td></tr>
+<tr><th>Komponen</th><td>Panah ke lapisan sama atau bawah; tanpa lingkaran</td></tr>
+<tr><th>Deployment</th><td>Tiap komponen tepat di satu lokasi</td></tr>
+<tr><th>3 kriteria</th><td>Kohesi, keterikatan, penyembunyian informasi</td></tr>
+<tr><th>SOLID</th><td>Single responsibility, Open–closed, Liskov, Interface segregation, Dependency inversion</td></tr>
+</table><p class="jembatan">Jembatan 5 pemeriksaan: "Li-Pe-Ke-La-Ek".</p></section>
+
+<section><h2>M8 · Keadaan, data, evaluasi</h2><table>
+<tr><th>Perlu mesin keadaan bila</th><td>Reaksi tergantung riwayat; ada urutan terlarang; bendera saling bergantung</td></tr>
+<tr><th>Transisi</th><td>kejadian [syarat jaga] / aksi</td></tr>
+<tr><th>Sel tabel</th><td>→X pindah; – diabaikan; ✗ mustahil; ? tanyakan</td></tr>
+<tr><th>3 anomali</th><td>Ubah, sisip, hapus</td></tr>
+<tr><th>Pemetaan</th><td>Entity→tabel; 1..*→FK di sisi banyak; *..*→tabel penghubung; operasi tidak dipetakan</td></tr>
+<tr><th>Constraint</th><td>PK, FK, NOT NULL, UNIQUE, CHECK</td></tr>
+<tr><th>Transaksi</th><td>Semua berhasil atau semua batal</td></tr>
+<tr><th>Verifikasi / validasi</th><td>Produk dengan benar (spesifikasi) / produk yang benar (kebutuhan nyata)</td></tr>
+<tr><th>Tinjauan</th><td>Walkthrough (penulis), inspeksi (moderator), teknis (memutuskan)</td></tr>
+<tr><th>7 unsur temuan</th><td>Nomor, lokasi, kriteria, bukti, akibat, usul + harga, keparahan</td></tr>
+<tr><th>V(G)</th><td>E − N + 2P = keputusan + 1 (satu fungsi)</td></tr>
+</table></section>
+
+<section><h2>M9 · Konstruksi dan Git</h2><table>
+<tr><th>Testing / debugging</th><td>Menunjukkan ada cacat / mencari dan memperbaiki sebab</td></tr>
+<tr><th>5 fondasi</th><td>Minim kerumitan, antisipasi ubah, bisa diverifikasi, pakai ulang, standar</td></tr>
+<tr><th>DoD modul</th><td>Sesuai DPPL, lulus alat, commit merujuk issue, ditinjau, AI dicatat</td></tr>
+<tr><th>Strategi branch</th><td>Feature branch; trunk-based (perlu test + feature flag); GitFlow (rilis berversi)</td></tr>
+<tr><th>Commit</th><td>jenis(cakupan): deskripsi; body alasan; Refs: #n</td></tr>
+<tr><th>Conflict semantik</th><td>Git diam, perilaku salah</td></tr>
+<tr><th>SemVer</th><td>MAYOR rusak kompatibilitas; MINOR fitur; PATCH perbaikan</td></tr>
+<tr><th>4 tanya review</th><td>Sesuai issue? Sesuai DPPL? Kapan gagal? Terjelaskan 6 bulan lagi?</td></tr>
+</table></section>
+
+<section><h2>M10 · Test case</h2><table>
+<tr><th>Dijkstra</th><td>Uji menunjukkan adanya cacat, bukan ketiadaannya</td></tr>
+<tr><th>Rantai</th><td>Kekeliruan (manusia) → cacat (produk) → kegagalan (saat jalan)</td></tr>
+<tr><th>Test case</th><td>Prasyarat, masukan, expected result + sumber (oracle)</td></tr>
+<tr><th>Expected result</th><td>Dari spesifikasi, bukan dari keluaran kode</td></tr>
+<tr><th>5 tingkat</th><td>Unit, integrasi komponen, sistem, integrasi sistem, penerimaan</td></tr>
+<tr><th>Partisi</th><td>Per besaran yang memengaruhi keluaran</td></tr>
+<tr><th>Nilai batas</th><td>2 nilai: batas + seberang; 3 nilai: + tetangga separtisi</td></tr>
+<tr><th>Kotak putih</th><td>Basis path: V(G) jalur; V(G) batas atas branch coverage</td></tr>
+<tr><th>Coverage</th><td>Menunjukkan yang belum dijalankan, bukan bukti benar</td></tr>
+<tr><th>Mutation</th><td>Cacat tanam; test gagal = mutant terbunuh</td></tr>
+<tr><th>Formal</th><td>Model checking, verifikasi deduktif; sekuat spesifikasinya</td></tr>
+</table></section>
+</main>
+<script>
+const cells = [...document.querySelectorAll('td, .jembatan')];
+const mode = document.getElementById('mode'), skor = document.getElementById('skor');
+const tally = () => {
+  skor.textContent = document.body.classList.contains('hafal') ? `Terbuka ${cells.filter(c => c.classList.contains('buka')).length}/${cells.length}` : '';
+};
+const close = () => { cells.forEach(c => c.classList.remove('buka')); tally(); };
+mode.onclick = () => {
+  const on = document.body.classList.toggle('hafal');
+  mode.setAttribute('aria-pressed', on);
+  cells.forEach(c => on ? c.setAttribute('tabindex', '0') : c.removeAttribute('tabindex'));
+  close();
+};
+document.getElementById('tutup').onclick = close;
+const open = e => { const c = e.target.closest('td, .jembatan'); if (c) { c.classList.toggle('buka'); tally(); } };
+document.addEventListener('click', open);
+document.addEventListener('keydown', e => { if ((e.key === 'Enter' || e.key === ' ') && e.target.matches('td, .jembatan')) { e.preventDefault(); open(e); } });
+</script>
+</body>
+</html>
